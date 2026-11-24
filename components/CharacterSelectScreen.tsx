@@ -23,6 +23,14 @@ const scoring = [
   { icon: '❤️', sprite: 'heart' as CartoonSpriteKind, name: 'استعادة القلوب', points: 'قلب إضافي عند جمعه', detail: 'يظهر القلب أثناء اللعب عندما ينقص رصيد جودي من القلوب. التقطه لاستعادة قلب أحمر مفقود، حتى الحد الأقصى وهو 3 قلوب.' },
 ];
 
+// Fixed release deadline: one week after this update was prepared.
+// Keeping this timestamp in the build prevents the countdown from restarting per visitor.
+const UPDATE_COUNTDOWN_DEADLINE = new Date('2026-12-01T02:08:00.000Z').getTime();
+
+function formatCountdownPart(value: number) {
+  return value.toLocaleString('ar-EG', { minimumIntegerDigits: 2, useGrouping: false });
+}
+
 
 export default function CharacterSelectScreen({ realImageSrc, highestUnlockedLevel, onStartAdventure }: CharacterSelectScreenProps) {
   const reduceMotion = useReducedMotion();
@@ -32,6 +40,19 @@ export default function CharacterSelectScreen({ realImageSrc, highestUnlockedLev
   const [installHelp, setInstallHelp] = useState(false);
   const [isInstalledApp, setIsInstalledApp] = useState(false);
   const [hasInstalledApp, setHasInstalledApp] = useState(false);
+  const [countdownRemaining, setCountdownRemaining] = useState<number | null>(null);
+  useEffect(() => {
+    const updateCountdown = () => setCountdownRemaining(Math.max(0, UPDATE_COUNTDOWN_DEADLINE - Date.now()));
+    updateCountdown();
+    const intervalId = window.setInterval(updateCountdown, 1000);
+    return () => window.clearInterval(intervalId);
+  }, []);
+  const countdownParts = countdownRemaining === null ? null : {
+    days: Math.floor(countdownRemaining / 86_400_000),
+    hours: Math.floor((countdownRemaining % 86_400_000) / 3_600_000),
+    minutes: Math.floor((countdownRemaining % 3_600_000) / 60_000),
+    seconds: Math.floor((countdownRemaining % 60_000) / 1000),
+  };
   useEffect(() => {
     const standaloneQuery = window.matchMedia('(display-mode: standalone)');
     const updateDisplayMode = () => setIsInstalledApp(standaloneQuery.matches || (navigator as Navigator & { standalone?: boolean }).standalone === true);
@@ -161,6 +182,42 @@ export default function CharacterSelectScreen({ realImageSrc, highestUnlockedLev
             <Sparkles className="h-3.5 w-3.5" /> ARCADE WORLD <span className="h-1 w-1 rounded-full bg-cyan-200" /> 30 STAGES
           </p>
           <h1 className="joudy-title mb-2 text-4xl font-black leading-tight tracking-tight text-white sm:text-6xl lg:text-7xl">جودي</h1>
+          {countdownRemaining !== null && countdownRemaining > 0 && countdownParts && (
+            <motion.div
+              initial={reduceMotion ? false : { opacity: 0, y: 10, scale: .97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: .45, ease: 'easeOut' }}
+              className="mx-auto mb-4 mt-3 w-full max-w-md overflow-hidden rounded-2xl border border-cyan-200/25 bg-gradient-to-br from-[#122b40]/95 via-[#101d32]/95 to-[#211b38]/95 p-3 shadow-[0_12px_40px_rgba(0,0,0,.32),0_0_28px_rgba(34,211,238,.10)] backdrop-blur sm:mb-5 sm:p-4"
+              aria-live="off"
+              aria-label="الوقت المتبقي حتى التحديث الجديد"
+            >
+              <p className="mb-3 text-xs font-black text-cyan-100 sm:text-sm">سيتم إضافة تحديثات جديدة بعد أسبوع</p>
+              <div className="grid grid-cols-4 gap-2" dir="rtl">
+                {[
+                  { label: 'يوم', value: countdownParts.days },
+                  { label: 'ساعة', value: countdownParts.hours },
+                  { label: 'دقيقة', value: countdownParts.minutes },
+                  { label: 'ثانية', value: countdownParts.seconds },
+                ].map((part) => (
+                  <div key={part.label} className="rounded-xl border border-white/10 bg-white/[.06] px-1 py-2 sm:py-2.5">
+                    <div className="relative h-8 overflow-hidden text-xl font-black tabular-nums text-white sm:h-9 sm:text-2xl">
+                      <motion.span
+                        key={part.value}
+                        initial={reduceMotion ? false : { opacity: 0, y: 10, filter: 'blur(3px)' }}
+                        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                        exit={reduceMotion ? undefined : { opacity: 0, y: -9, filter: 'blur(2px)' }}
+                        transition={{ duration: .28, ease: 'easeOut' }}
+                        className="absolute inset-0 flex items-center justify-center"
+                      >
+                        {formatCountdownPart(part.value)}
+                      </motion.span>
+                    </div>
+                    <p className="mt-1 text-[9px] font-bold text-cyan-100/65 sm:text-[10px]">{part.label}</p>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          )}
           <p className="text-lg font-black text-cyan-100 sm:text-2xl">مغامرة التجميع السريعة</p>
           <p className="mx-auto mt-3 max-w-2xl text-xs font-medium leading-7 text-slate-300 sm:mt-4 sm:text-base sm:leading-8">
             اجمع العناصر، تفادَ العوائق، وحقق أعلى نتيجة. افتح المراحل التالية واصنع سجلك الخاص.
