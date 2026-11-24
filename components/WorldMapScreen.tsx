@@ -533,7 +533,7 @@ export default function WorldMapScreen({
             <motion.span animate={{ y: [0, -3, 0], rotate: [-5, 5, -5], scale: [1, 1.04, 1] }} transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }} className="grid h-12 w-12 place-items-center rounded-2xl border border-slate-500/30 bg-slate-800/70 text-slate-300 shadow-[0_0_24px_rgba(148,163,184,.15)]"><Lock className="h-6 w-6" /></motion.span>
             <p className="text-[10px] font-black tracking-[.25em] text-slate-500">المستويات 31 – 60</p>
             <h2 className="text-xl font-black text-slate-300 sm:text-2xl">السيزون القادم قريباً</h2>
-            <p className="max-w-lg text-xs leading-6 text-slate-500">منطقة جديدة مقفولة حالياً… مغامرات وأعداء وعوالم إضافية قيد التحضير</p>
+            <p className="max-w-lg text-xs leading-6 text-slate-500">منطقة جديدة مقفولة حالياً… مغامرات وأعداء وعوالم إضافية</p>
             <span className="mt-1 rounded-full border border-slate-700/70 bg-black/30 px-3 py-1 text-[10px] font-bold text-slate-500">محتوى قادم · 30 مستوى جديد</span>
           </div>
         </div>
