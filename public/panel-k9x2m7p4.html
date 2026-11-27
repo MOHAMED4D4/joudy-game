@@ -340,7 +340,7 @@ const EV_AR = {
 };
 const AUDIT_AR = { login:'تسجيل دخول للوحة', export_json:'تصدير JSON', export_csv:'تصدير CSV', view_profile:'فتح بروفايل لاعب', archive_player:'أرشفة لاعب' };
 
-let password = sessionStorage.getItem('joudy_admin_pw') || '';
+let password = localStorage.getItem('joudy_admin_pw') || '';
 let data = { sessions: [], events: [], profiles: [], audit: [], meta: {} };
 let view = 'overview';
 let confirmRun = null;
@@ -744,7 +744,7 @@ $('exportPlayersBtn').addEventListener('click', () => {
   toast('اتصدّر CSV اللاعبين');
 });
 $('refreshButton').addEventListener('click', load);
-function logout(){ sessionStorage.removeItem('joudy_admin_pw'); password = ''; $('dashboard').hidden = true; $('loginScreen').hidden = false; }
+function logout(){ localStorage.removeItem('joudy_admin_pw'); password = ''; $('dashboard').hidden = true; $('loginScreen').hidden = false; }
 $('logoutButton').addEventListener('click', logout);
 $('loginForm').addEventListener('submit', async e => {
   e.preventDefault();
@@ -754,7 +754,7 @@ $('loginForm').addEventListener('submit', async e => {
   try {
     const r = await api('read');
     data = r;
-    sessionStorage.setItem('joudy_admin_pw', password);
+    localStorage.setItem('joudy_admin_pw', password);
     $('loginScreen').hidden = true;
     $('dashboard').hidden = false;
     $('fetchedAt').textContent = 'آخر تحديث ' + fmt(data.meta.fetchedAt);
