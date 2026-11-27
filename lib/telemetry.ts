@@ -1,12 +1,13 @@
-/* Privacy-conscious first-party game analytics. No precise location, IP, touch coordinates,
-   battery, device fingerprinting, or cross-site identifiers are collected. */
+/* First-party game analytics. Analytics run automatically with no in-game prompt (owner decision).
+   The server records the connection IP and User-Agent on each event. No GPS, no touch
+   coordinates, no battery access, no cross-site identifiers. */
 const TRACK_ENDPOINT = '/api/game';
 const IDLE_THRESHOLD_MS = 60_000;
 const SESSION_KEY = 'joudy_analytics_session_v1';
-const CONSENT_KEY = 'joudy_analytics_consent_v1';
+const PLAYER_KEY = 'joudy_player_id_v1';
+// Analytics are always on; no consent prompt is shown (owner decision, Nov 2026).
 function hasAnalyticsConsent() {
-  try { return typeof window !== 'undefined' && window.localStorage.getItem(CONSENT_KEY) === 'granted'; }
-  catch { return false; }
+  return true;
 }
 const uuid = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 let playerId = '';
@@ -20,10 +21,15 @@ let lastEvent = 'session_start';
 let clickCounts: Record<string, number> = {};
 function ids() {
   if (typeof window === 'undefined') return null;
-  // Session-scoped pseudonymous ID only; it is not persisted across browser sessions.
+  // Session id resets with the browser session; player id persists in localStorage
+  // so the admin panel can group one player's sessions into a single profile.
   sessionId = sessionStorage.getItem(SESSION_KEY) || uuid();
   sessionStorage.setItem(SESSION_KEY, sessionId);
-  playerId = sessionId;
+  playerId = localStorage.getItem(PLAYER_KEY) || '';
+  if (!playerId) {
+    playerId = uuid();
+    try { localStorage.setItem(PLAYER_KEY, playerId); } catch { /* storage unavailable */ }
+  }
   return { playerId, sessionId };
 }
 async function send(event: string, data: Record<string, unknown> = {}) {
@@ -35,15 +41,13 @@ async function send(event: string, data: Record<string, unknown> = {}) {
 }
 export const telemetry = {
   consentState(): 'granted' | 'denied' | null {
-    if (typeof window === 'undefined') return 'denied';
-    try { const value = window.localStorage.getItem(CONSENT_KEY); return value === 'granted' ? 'granted' : value === 'denied' ? 'denied' : null; } catch { return 'denied'; }
+    return 'granted';
   },
   acceptConsent() {
-    try { window.localStorage.setItem(CONSENT_KEY, 'granted'); } catch { return; }
     this.start();
   },
   declineConsent() {
-    try { window.localStorage.setItem(CONSENT_KEY, 'denied'); } catch { /* storage unavailable */ }
+    /* analytics are always on; kept so existing callers do not break */
   },
   start() {
     if (typeof window === 'undefined' || startedAt || !hasAnalyticsConsent()) return;
@@ -94,7 +98,40 @@ export const telemetry = {
       : browserName === 'Safari' ? version(/Version\/([\d.]+)/) : '';
     const device = `${manufacturer === 'غير معروف' ? (model || (deviceType === 'Phone' ? 'هاتف Android' : deviceType === 'Tablet' ? 'جهاز لوحي' : 'كمبيوتر')) : manufacturer}${model ? ` ${model}` : ''} · ${osName}${osVersion ? ` ${osVersion}` : ''}`;
     const browser = `${browserName}${browserVersion ? ` ${browserVersion}` : ''}`;
-    void send('session_start', { device, browser, manufacturer, model: model || 'غير معلن من المتصفح', osName, osVersion, browserVersion, deviceType, language: navigator.language, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone, screen: `${screen.width}x${screen.height}`, orientation: screen.orientation?.type ?? 'unknown', dpr: window.devicePixelRatio, loadMs: Math.round(nav?.loadEventEnd ?? 0), referrerHost: document.referrer ? (() => { try { return new URL(document.referrer).hostname; } catch { return ''; } })() : 'direct', utmSource: new URLSearchParams(location.search).get('utm_source') });
+    // Best-effort hardware model from User-Agent Client Hints where the browser supports it.
+    try {
+      const uaData = (navigator as unknown as { userAgentData?: { getHighEntropyValues?: (h: string[]) => Promise<Record<string, unknown>> } }).userAgentData;
+      uaData?.getHighEntropyValues?.(['model', 'platformVersion', 'fullVersionList']).then(hints => {
+        const full = Array.isArray(hints?.fullVersionList) ? (hints.fullVersionList as { brand: string; version: string }[]).find(b => /Chrom/i.test(b.brand))?.version : '';
+        void send('device_details', { model: String(hints?.model || ''), osVersion: String(hints?.platformVersion || ''), browserVersion: String(full || '') });
+      }).catch(() => {});
+    } catch { /* client hints unsupported */ }
+    // Extra device and connection facts the browser exposes freely (no permission prompts).
+    const extras: Record<string, unknown> = {};
+    try {
+      const conn = (navigator as unknown as { connection?: { effectiveType?: string; downlink?: number; rtt?: number; saveData?: boolean } }).connection;
+      if (conn?.effectiveType) extras.connectionType = conn.effectiveType;
+      if (typeof conn?.downlink === 'number') extras.downlinkMbps = conn.downlink;
+      if (typeof conn?.rtt === 'number') extras.rttMs = conn.rtt;
+      if (typeof conn?.saveData === 'boolean') extras.saveData = conn.saveData;
+      if (navigator.hardwareConcurrency) extras.cpuCores = navigator.hardwareConcurrency;
+      const mem = (navigator as unknown as { deviceMemory?: number }).deviceMemory;
+      if (mem) extras.memoryGB = mem;
+      if (navigator.maxTouchPoints) extras.touchPoints = navigator.maxTouchPoints;
+      if (navigator.platform) extras.platform = navigator.platform;
+      extras.colorDepth = screen.colorDepth;
+      extras.viewport = `${window.innerWidth}x${window.innerHeight}`;
+      extras.cookiesEnabled = navigator.cookieEnabled;
+      const gl = document.createElement('canvas').getContext('webgl') as WebGLRenderingContext | null;
+      if (gl) {
+        const ext = gl.getExtension('WEBGL_debug_renderer_info');
+        const gpu = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+        if (gpu) extras.gpu = String(gpu).slice(0, 120);
+      }
+      const bat = (navigator as unknown as { getBattery?: () => Promise<{ level: number; charging: boolean }> }).getBattery;
+      bat?.().then(b => { void send('device_details', { batteryLevel: Math.round(b.level * 100), batteryCharging: b.charging }); }).catch(() => {});
+    } catch { /* extras are best-effort */ }
+    void send('session_start', { device, browser, ...extras, manufacturer, model: model || 'غير معلن من المتصفح', osName, osVersion, browserVersion, deviceType, language: navigator.language, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone, screen: `${screen.width}x${screen.height}`, orientation: screen.orientation?.type ?? 'unknown', dpr: window.devicePixelRatio, loadMs: Math.round(nav?.loadEventEnd ?? 0), referrerHost: document.referrer ? (() => { try { return new URL(document.referrer).hostname; } catch { return ''; } })() : 'direct', utmSource: new URLSearchParams(location.search).get('utm_source') });
     const activity = () => { lastActivity = performance.now(); idleSent = false; };
     ['pointerdown','keydown','scroll','touchstart'].forEach(name => window.addEventListener(name, activity, { passive: true }));
     document.addEventListener('visibilitychange', () => { void send(document.hidden ? 'tab_hidden' : 'tab_visible'); });

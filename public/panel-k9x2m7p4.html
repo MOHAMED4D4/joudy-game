@@ -1,346 +1,773 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0b1220">
-  <meta name="robots" content="noindex,nofollow">
-  <title>لوحة تحكم جودي | Joudy Game</title>
-  <style>
-    @font-face{font-family:JoudyPhone;src:url('/fonts/iphone-bold-ios16.ttf') format('truetype');font-style:normal;font-weight:700;font-display:swap}
-    :root{color-scheme:dark;--bg:#090f1a;--panel:#111b2b;--panel2:#162338;--line:#26364d;--text:#edf3fb;--muted:#91a3ba;--gold:#e9bd68;--cyan:#75d2df;--green:#73d6ac;--red:#ff8290;--blue:#8daeff;--shadow:0 18px 55px #02071166}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 82% -15%,#203452 0,transparent 38%),var(--bg);color:var(--text);font:700 14px/1.65 JoudyPhone,-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh;font-synthesis:weight}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-    .shell{max-width:1540px;margin:auto;padding:22px;display:grid;grid-template-columns:238px minmax(0,1fr);gap:20px}.sidebar{position:sticky;top:18px;height:calc(100vh - 36px);min-height:600px;background:linear-gradient(165deg,#17243a,#101a29 70%);border:1px solid var(--line);border-radius:22px;padding:20px 14px;display:flex;flex-direction:column;box-shadow:var(--shadow)}.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 22px;border-bottom:1px solid var(--line)}.brand-mark{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#f3d28c,#b77c2d);color:#241808;font-weight:950;font-size:18px;box-shadow:0 7px 22px #d8a74a33}.brand strong{display:block;font-size:16px}.brand small{color:var(--muted);font-size:11px;letter-spacing:.5px}.nav-label{color:#71849c;font-size:10px;font-weight:800;padding:22px 10px 8px;letter-spacing:1px}.nav{display:grid;gap:6px}.nav button{border:1px solid transparent;background:transparent;color:#aebbd0;text-align:right;padding:11px 12px;border-radius:12px;display:flex;align-items:center;gap:11px;transition:.2s}.nav button .ico{width:22px;text-align:center;font-size:16px}.nav button:hover{background:#ffffff09;color:white}.nav button.active{color:#ffe0a0;background:linear-gradient(90deg,#d8a64c20,#d8a64c08);border-color:#c99a4b4d}.side-foot{margin-top:auto;border-top:1px solid var(--line);padding:16px 9px 4px;color:var(--muted);font-size:11px}.secure{display:flex;gap:8px;align-items:center;margin-bottom:8px;color:#9edcc2}.main{min-width:0}.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:0 0 18px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.3px}.topbar h1{font-size:25px;margin:2px 0 0;letter-spacing:-.6px}.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.select,.btn,.search{border:1px solid var(--line);background:#111c2c;color:var(--text);border-radius:11px;padding:9px 12px}.btn{display:inline-flex;align-items:center;gap:7px;transition:.18s}.btn:hover{border-color:#66809f;background:#1b2a40}.btn.primary{background:linear-gradient(135deg,#efce8e,#d6a954);border-color:#e8c579;color:#231a0b;font-weight:800}.btn.danger{color:#ffadb4;border-color:#713b4b;background:#3b1d2a}.btn:disabled{opacity:.45;cursor:not-allowed}.icon-btn{width:38px;height:38px;justify-content:center;padding:0}.status-line{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;margin:-8px 0 18px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #73d6ac99}.dot.loading{background:var(--gold);box-shadow:0 0 12px #e9bd6899}.dot.error{background:var(--red);box-shadow:0 0 12px #ff829099}
-    .grid{display:grid;gap:13px}.stats{grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:14px}.card{background:linear-gradient(155deg,#142137,#101a29);border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:0 8px 24px #00000014;min-width:0}.stat{position:relative;overflow:hidden;min-height:118px}.stat:after{content:"";position:absolute;width:85px;height:85px;border-radius:50%;left:-28px;bottom:-42px;background:var(--glow,#e9bd681c);filter:blur(2px)}.stat-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;gap:8px}.stat-icon{width:30px;height:30px;border-radius:10px;background:#ffffff0b;display:grid;place-items:center;font-size:15px}.stat-value{font-size:29px;line-height:1.3;font-weight:850;letter-spacing:-1px;margin-top:8px;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}.stat-sub{color:#8fa1b8;font-size:10px;margin-top:2px}.section-grid{grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);margin-bottom:14px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}.section-title h2{font-size:14px;margin:0}.section-title small{color:var(--muted);font-size:10px}.chart{height:205px;display:flex;align-items:end;gap:10px;padding:14px 3px 0;border-bottom:1px solid #314058}.bar-group{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px;min-width:0}.bar-value{font-size:10px;color:#b9c7d9;font-variant-numeric:tabular-nums}.bar-track{width:min(35px,70%);height:145px;background:#ffffff08;border-radius:8px 8px 3px 3px;display:flex;align-items:end;overflow:hidden}.bar-fill{width:100%;min-height:2px;background:linear-gradient(180deg,#f0ce8e,#b9853e);border-radius:7px 7px 2px 2px;transition:height .3s}.bar-label{color:#91a3ba;font-size:10px;white-space:nowrap}.legend{display:flex;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:10px;margin-top:12px}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:7px;height:7px;border-radius:50%;background:var(--gold)}.legend .c2{background:var(--cyan)}.legend .c3{background:var(--red)}.list-bars{display:grid;gap:12px}.list-row{display:grid;grid-template-columns:90px minmax(0,1fr) 38px;gap:9px;align-items:center;font-size:11px}.list-row .name{color:#b8c7d9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.track{height:8px;border-radius:10px;background:#ffffff0a;overflow:hidden}.track b{height:100%;display:block;background:linear-gradient(90deg,#d6a954,#f1d69e);border-radius:10px}.list-row em{font-style:normal;color:#dbe5f1;text-align:left;font-variant-numeric:tabular-nums}.two-cards{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:14px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px}.table{width:100%;border-collapse:collapse;min-width:760px;font-size:11px}.table th{color:#91a3ba;font-size:10px;font-weight:700;background:#ffffff05;text-align:right;white-space:nowrap}.table td,.table th{padding:11px 12px;border-bottom:1px solid #26364d88}.table tbody tr:last-child td{border-bottom:0}.table tbody tr:hover{background:#ffffff06}.table td{color:#d1dbe8;vertical-align:middle}.muted{color:var(--muted)!important}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;direction:ltr;text-align:left}.pill{display:inline-flex;align-items:center;gap:5px;border-radius:30px;padding:3px 8px;background:#ffffff0c;color:#b8c7d9;font-size:10px;white-space:nowrap}.pill.win{background:#163b32;color:#8ce1bd}.pill.loss{background:#42222d;color:#ffadb4}.pill.info{background:#1c3451;color:#a9caff}.empty{padding:30px 12px;text-align:center;color:var(--muted);font-size:12px}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.search{min-width:220px;flex:1}.filter-select{min-width:150px}.panel-heading{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:4px 0 14px}.panel-heading h2{font-size:17px;margin:0}.panel-heading p{color:var(--muted);font-size:11px;margin:2px 0 0}.event-list{display:grid;gap:8px}.event-item{display:grid;grid-template-columns:118px 125px minmax(0,1fr);gap:12px;align-items:start;padding:12px 13px;border:1px solid #293951;border-radius:12px;background:#ffffff04}.event-time{font-size:10px;color:#8fa1b8;direction:ltr;text-align:right}.event-type{font-size:11px;color:#e8c783;font-weight:750}.event-desc{font-size:11px;color:#bdc9d8;min-width:0;overflow-wrap:anywhere}.event-desc small{display:block;color:#71849c;margin-top:3px}.page-note{color:#8497af;font-size:10px;margin-top:12px;line-height:1.8}.danger-zone{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;padding:14px;border:1px solid #713b4b;border-radius:13px;background:#3b1d2a33}.danger-zone strong{display:block;color:#ffb4bc;font-size:12px}.danger-zone span{display:block;color:#bf9aa4;font-size:10px;margin-top:3px}.view{display:none}.view.active{display:block}.table-actions{display:flex;gap:6px}.device-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}.device-card{width:100%;text-align:right;color:var(--text);border:1px solid #31445f;border-radius:16px;padding:15px;background:linear-gradient(155deg,#182943,#101a29);transition:transform .18s,border-color .18s,background .18s}.device-card:hover{transform:translateY(-2px);border-color:#d2a85f;background:linear-gradient(155deg,#203552,#111d2f)}.device-card-head{display:flex;align-items:center;gap:11px;margin-bottom:10px}.device-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#ffffff0b;font-size:21px}.device-card strong{display:block;font-size:14px;font-weight:900}.device-card small{display:block;color:var(--muted);font-size:10px;font-weight:700}.device-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.device-meta div{background:#ffffff06;border-radius:9px;padding:8px}.device-meta span{display:block;color:var(--muted);font-size:9px}.device-meta b{display:block;font-size:12px;margin-top:2px;font-weight:900}.detail-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}.detail-stat{padding:11px;border:1px solid var(--line);background:#ffffff05;border-radius:12px}.detail-stat span{display:block;color:var(--muted);font-size:10px}.detail-stat strong{display:block;margin-top:4px;font-size:17px;font-weight:900}.detail-section{margin-top:16px}.detail-section h4{margin:0 0 9px;font-size:13px;font-weight:900}.control-chips{display:flex;gap:7px;flex-wrap:wrap}.control-chips .pill{padding:6px 10px;font-weight:800}.text-link{border:0;background:none;color:var(--cyan);padding:2px 0;font-size:10px}.toast{position:fixed;bottom:22px;left:22px;z-index:30;background:#17263a;border:1px solid #4b6481;padding:11px 15px;border-radius:12px;box-shadow:var(--shadow);max-width:min(420px,calc(100vw - 44px));font-size:12px;display:none}.toast.show{display:block}.modal-backdrop{position:fixed;inset:0;z-index:20;background:#020711cc;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{width:min(760px,100%);max-height:85vh;overflow:auto;background:#111d2e;border:1px solid #3b506d;border-radius:18px;padding:18px;box-shadow:var(--shadow)}.modal-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.modal-top h3{font-size:15px;margin:0}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:18px}.login-card{width:min(420px,100%);background:linear-gradient(150deg,#172740,#101a29);border:1px solid #334760;border-radius:22px;padding:27px;box-shadow:var(--shadow)}.login-card .brand{border:0;padding:0 0 18px}.login-card h1{font-size:20px;margin:10px 0 3px}.login-card p{color:var(--muted);font-size:12px;margin:0 0 17px}.login-input{width:100%;padding:13px;border:1px solid #344860;border-radius:12px;background:#091321;color:white;direction:ltr;text-align:left;margin-bottom:10px}.login-card .btn{width:100%;justify-content:center;padding:12px}.login-error{min-height:22px;color:#ff9ea9;font-size:11px;margin-top:8px}.hidden{display:none!important}
-    @media(max-width:1200px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.shell{grid-template-columns:205px minmax(0,1fr);padding:15px;gap:14px}}
-    @media(max-width:850px){.device-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shell{display:block;padding:12px}.sidebar{position:static;height:auto;min-height:0;padding:12px;border-radius:16px;margin-bottom:13px}.brand{padding:0 5px 10px}.nav-label,.side-foot{display:none}.nav{display:flex;overflow-x:auto;padding-top:9px;gap:5px}.nav button{flex:0 0 auto;padding:8px 10px;font-size:11px}.nav button .ico{width:auto}.topbar{align-items:flex-start}.topbar h1{font-size:21px}.section-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two-cards{grid-template-columns:1fr}.status-line{margin-top:-5px}}
-    @media(max-width:520px){.device-grid{grid-template-columns:1fr}.detail-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.shell{padding:9px}.topbar{display:block}.top-actions{margin-top:12px}.top-actions .select{flex:1}.topbar h1{font-size:19px}.stats{gap:8px}.card{padding:13px}.stat{min-height:106px}.stat-value{font-size:25px}.section-title{margin-bottom:10px}.chart{gap:5px;height:180px}.bar-track{height:125px}.event-item{grid-template-columns:1fr 1fr;gap:4px 10px}.event-desc{grid-column:1/-1}.toolbar .search{min-width:100%}.toolbar .filter-select{flex:1;min-width:0}.btn{padding:8px 10px;font-size:11px}.login-card{padding:21px}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060806">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة تحكم جودي | Joudy Game</title>
+<style>
+  @font-face{font-family:JoudyPhone;src:url('/fonts/iphone-bold-ios16.ttf') format('truetype');font-style:normal;font-weight:700;font-display:swap}
+  :root{
+    color-scheme:dark;
+    --bg:#060806; --card:#0B0D0B; --line:#212721; --line2:#2A312A;
+    --text:#EEF3EE; --muted:#9CA89C; --faint:#5F6761;
+    --green:#15803D; --green-bright:#4ADE80; --green-soft:rgba(21,128,61,.15);
+    --red:#F87171; --gold:#E9BD68; --blue:#8DAEFF;
+    --shadow:0 18px 55px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);min-height:100vh;
+    font:700 14px/1.65 JoudyPhone,-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Tahoma,Arial,sans-serif;font-synthesis:weight}
+  button,input,select{font:inherit;color:inherit}
+  button{cursor:pointer;border:0;background:none}
+  button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+  ::-webkit-scrollbar{width:9px;height:9px}
+  ::-webkit-scrollbar-thumb{background:#26302a;border-radius:99px}
+  ::-webkit-scrollbar-track{background:transparent}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:24px}
+  .muted{color:var(--muted)}
+  .faint{color:var(--faint)}
+  .num{font-variant-numeric:tabular-nums}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:16px;font-weight:800;font-size:13px;transition:.15s}
+  .btn-primary{background:var(--green);color:#fff}
+  .btn-primary:hover{background:#189a49}
+  .btn-ghost{border:1px solid var(--line);color:var(--text);background:transparent}
+  .btn-ghost:hover{border-color:var(--line2);background:#ffffff08}
+  .btn-danger{border:1px solid rgba(248,113,113,.5);color:var(--red);background:transparent}
+  .btn-danger:hover{background:rgba(248,113,113,.08)}
+  .btn[disabled]{opacity:.5;cursor:default}
+  .btn-sm{min-height:38px;padding:0 14px;border-radius:12px;font-size:12px}
+
+  /* inputs */
+  .field{width:100%;min-height:46px;padding:0 16px;border-radius:16px;border:1px solid var(--line);background:#0e110e;font-weight:700;font-size:14px}
+  .field::placeholder{color:var(--faint)}
+  .field:focus{border-color:var(--green)}
+  select.field{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239CA89C' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center;padding-left:36px;cursor:pointer}
+
+  /* login */
+  .login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}
+  .login-card{width:100%;max-width:400px;padding:32px 26px;text-align:center}
+  .login-mark{width:62px;height:62px;border-radius:20px;margin:0 auto 16px;display:grid;place-items:center;background:var(--green-soft);color:var(--green-bright);font-size:26px}
+  .login-card h1{font-size:21px;margin:0 0 4px}
+  .login-card p{color:var(--muted);font-size:13px;margin:0 0 22px}
+  .login-err{color:var(--red);font-size:12px;min-height:20px;margin:10px 0 0}
+
+  /* shell */
+  .shell{max-width:1200px;margin:0 auto;padding:18px 16px 60px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-mark{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:var(--green-soft);color:var(--green-bright);font-size:20px;font-weight:950}
+  .brand strong{display:block;font-size:16px}
+  .brand small{color:var(--muted);font-size:11px}
+  .top-actions{display:flex;gap:8px;align-items:center}
+  .status-pill{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:99px;border:1px solid var(--line);font-size:11px;color:var(--muted)}
+  .status-dot{width:8px;height:8px;border-radius:50%;background:var(--green-bright)}
+  .status-dot.err{background:var(--red)}
+
+  .tabs{display:flex;gap:6px;overflow-x:auto;padding:5px;background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:18px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:1;white-space:nowrap;min-height:44px;padding:0 16px;border-radius:13px;font-weight:800;font-size:13px;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.15s}
+  .tab:hover{color:var(--text)}
+  .tab.active{background:var(--green);color:#fff}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+  .stat{padding:14px 16px}
+  .stat .l{font-size:11px;font-weight:800;color:var(--muted)}
+  .stat .v{font-size:24px;font-weight:900;line-height:1.25;margin-top:3px}
+  .stat .s{font-size:11px;color:var(--faint);margin-top:2px}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:820px){.grid2{grid-template-columns:1fr}}
+
+  .panel{padding:18px;margin-bottom:12px}
+  .panel h3{margin:0 0 14px;font-size:14px;font-weight:900;display:flex;align-items:center;gap:8px}
+  .panel h3 .dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+
+  /* bar chart */
+  .bars{display:flex;align-items:flex-end;gap:5px;height:130px;padding-top:8px}
+  .bars .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+  .bars .fill{width:100%;max-width:34px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,var(--green-bright),var(--green));min-height:3px;transition:height .3s}
+  .bars .d{font-size:9px;color:var(--faint);white-space:nowrap}
+
+  .dist-row{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:12px}
+  .dist-row .name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:45%}
+  .dist-row .track{flex:1;height:8px;border-radius:99px;background:#171c17;overflow:hidden}
+  .dist-row .fillb{height:100%;border-radius:99px;background:var(--green)}
+  .dist-row .cnt{width:34px;text-align:left;color:var(--muted)}
+
+  /* lists */
+  .row-card{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--line);border-radius:18px;margin-bottom:9px;background:var(--card);cursor:pointer;transition:.15s;text-align:right;width:100%}
+  .row-card:hover{border-color:var(--green);background:#0e120e}
+  .avatar{width:44px;height:44px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;background:var(--green-soft);color:var(--green-bright);font-weight:900;font-size:16px}
+  .row-main{flex:1;min-width:0}
+  .row-title{font-size:13px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .row-sub{font-size:11px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .chip{display:inline-flex;align-items:center;padding:3px 10px;border-radius:99px;font-size:10px;font-weight:800;background:var(--green-soft);color:var(--green-bright)}
+  .chip.gray{background:#171c17;color:var(--muted)}
+  .chip.red{background:rgba(248,113,113,.12);color:var(--red)}
+  .chip.gold{background:rgba(233,189,104,.12);color:var(--gold)}
+
+  .searchbar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+  .searchbar .field{flex:1;min-width:180px}
+  .searchbar select.field{flex:0 0 auto;width:auto}
+
+  /* table-ish rows */
+  .trow{display:grid;gap:8px;padding:11px 6px;border-bottom:1px solid var(--line);font-size:12px;align-items:center}
+  .trow:last-child{border-bottom:0}
+
+  /* modal */
+  .overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center;padding:0}
+  @media(min-width:640px){.overlay{align-items:center;padding:20px}}
+  .modal{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:26px 26px 0 0;padding:22px;box-shadow:var(--shadow)}
+  @media(min-width:640px){.modal{border-radius:26px}}
+  .modal h3{margin:0 0 4px;font-size:17px}
+  .modal .sub{color:var(--muted);font-size:12px;margin-bottom:16px}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:12px;margin-bottom:14px}
+  .kv .k{color:var(--faint)}
+  .kv .v{word-break:break-all}
+  .section-t{font-size:12px;font-weight:900;color:var(--muted);margin:16px 0 8px;display:flex;align-items:center;gap:7px}
+  .section-t:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--green)}
+  .modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+
+  /* confirm */
+  .confirm-card{width:100%;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px}
+  .confirm-card h3{margin:0 0 6px;font-size:16px}
+  .confirm-card p{color:var(--muted);font-size:13px;margin:0 0 18px;line-height:1.7}
+
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#14201a;border:1px solid var(--green);color:var(--green-bright);padding:11px 22px;border-radius:99px;font-size:12px;font-weight:800;z-index:200;box-shadow:var(--shadow)}
+
+  .empty{text-align:center;color:var(--faint);padding:34px 10px;font-size:13px}
+  .foot-note{color:var(--faint);font-size:11px;line-height:1.8;margin-top:26px;padding:14px 18px;border:1px dashed var(--line);border-radius:16px}
+  .timeline{border-right:2px solid var(--line);margin-right:8px;padding-right:16px}
+  .tl-item{position:relative;padding:0 0 14px}
+  .tl-item:before{content:'';position:absolute;right:-21.5px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--green)}
+  .tl-item .t{font-size:10px;color:var(--faint)}
+  .tl-item .x{font-size:12px}
+  [hidden]{display:none!important}
+</style>
 </head>
 <body>
-  <section id="loginScreen" class="login-wrap">
-    <div class="login-card">
-      <div class="brand"><div class="brand-mark">JG</div><div><strong>Joudy Game</strong><small>PRIVATE ANALYTICS</small></div></div>
-      <h1>لوحة الإدارة والتحليلات</h1>
-      <p>سجّل الدخول لمتابعة أداء اللعبة وبيانات الجلسات والأحداث.</p>
-      <form id="loginForm"><input id="passwordInput" class="login-input" type="password" autocomplete="current-password" placeholder="كلمة مرور الإدارة" required><button class="btn primary" id="loginButton" type="submit">دخول آمن <span>←</span></button></form>
-      <div id="loginError" class="login-error" role="alert"></div>
-      <div class="page-note">الوصول محمي من جهة الخادم. لا تشارك رابط اللوحة أو كلمة المرور.</div>
+
+<!-- تسجيل الدخول -->
+<div id="loginScreen" class="login-wrap">
+  <form id="loginForm" class="card login-card">
+    <div class="login-mark">🎮</div>
+    <h1>لوحة تحكم جودي</h1>
+    <p>الدخول للأدمن بس. اكتب كلمة المرور.</p>
+    <input id="passwordInput" class="field" type="password" placeholder="كلمة المرور" autocomplete="current-password" dir="ltr" style="text-align:center">
+    <div class="login-err" id="loginError"></div>
+    <button id="loginButton" class="btn btn-primary" type="submit" style="width:100%;margin-top:12px">دخول</button>
+  </form>
+</div>
+
+<!-- اللوحة -->
+<div id="dashboard" class="shell" hidden>
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">ج</div>
+      <div>
+        <strong>لوحة تحكم جودي</strong>
+        <small id="fetchedAt">—</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="status-pill"><span class="status-dot" id="statusDot"></span><span id="statusText">متصل</span></span>
+      <button class="btn btn-ghost btn-sm" id="refreshButton">تحديث</button>
+      <button class="btn btn-ghost btn-sm" id="logoutButton">خروج</button>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-view="overview">نظرة عامة</button>
+    <button class="tab" data-view="players">اللاعبين</button>
+    <button class="tab" data-view="sessions">الجلسات</button>
+    <button class="tab" data-view="events">الأحداث</button>
+    <button class="tab" data-view="audit">سجل الإجراءات</button>
+  </div>
+
+  <!-- نظرة عامة -->
+  <section id="view-overview">
+    <div class="searchbar">
+      <select class="field" id="periodSelect" style="flex:0 0 auto;width:auto">
+        <option value="1">آخر ٢٤ ساعة</option>
+        <option value="7">آخر ٧ أيام</option>
+        <option value="30">آخر ٣٠ يوم</option>
+        <option value="all" selected>كل الفترة</option>
+      </select>
+    </div>
+    <div class="stats" id="statsGrid"></div>
+    <div class="grid2">
+      <div class="card panel">
+        <h3><span class="dot"></span>النشاط اليومي</h3>
+        <div class="bars" id="activityChart"></div>
+      </div>
+      <div class="card panel">
+        <h3><span class="dot"></span>ساعات الذروة</h3>
+        <div class="bars" id="hoursChart"></div>
+      </div>
+      <div class="card panel">
+        <h3><span class="dot"></span>الأجهزة</h3>
+        <div id="deviceChart"></div>
+      </div>
+      <div class="card panel">
+        <h3><span class="dot"></span>المتصفحات</h3>
+        <div id="browserChart"></div>
+      </div>
+      <div class="card panel">
+        <h3><span class="dot"></span>الدول</h3>
+        <div id="geoChart"></div>
+      </div>
+      <div class="card panel">
+        <h3><span class="dot"></span>مصادر الوصول</h3>
+        <div id="referrerChart"></div>
+      </div>
+      <div class="card panel">
+        <h3><span class="dot"></span>أكثر الأزرار استخدامًا</h3>
+        <div id="controlChart"></div>
+      </div>
+      <div class="card panel">
+        <h3><span class="dot"></span>أخطاء اللعبة (JS)</h3>
+        <div id="errorList"></div>
+      </div>
+    </div>
+    <div class="card panel">
+      <h3><span class="dot"></span>تحليل المراحل</h3>
+      <div id="levelsTable"></div>
+    </div>
+    <div class="foot-note">
+      معدل الفوز محسوب من أحداث الفوز والخسارة المسجلة فقط. متوسط مدة الجلسة يعتمد على وصول حدث نهاية الجلسة، وممكن ما يوصلش لو المتصفح اتقفل فجأة. الـIP بيتسجل من سيرفر الاستضافة وقت الاتصال، وأجهزة كتير على نفس الشبكة ممكن تشارك نفس الـIP.
     </div>
   </section>
 
-  <div id="dashboard" class="shell hidden">
-    <aside class="sidebar">
-      <div class="brand"><div class="brand-mark">JG</div><div><strong>Joudy Game</strong><small>ADMIN CONSOLE · V4.3.1</small></div></div>
-      <div class="nav-label">مساحة الإدارة</div>
-      <nav class="nav" aria-label="أقسام لوحة الإدارة">
-        <button class="active" data-view="overview"><span class="ico">◫</span> نظرة عامة</button>
-        <button data-view="sessions"><span class="ico">▣</span> الأجهزة</button>
-        <button data-view="events"><span class="ico">⌁</span> سجل الأحداث</button>
-        <button data-view="insights"><span class="ico">▥</span> تحليل الأداء</button>
-      </nav>
-      <div class="side-foot"><div class="secure"><span>●</span> اتصال إداري محمي</div><div>كل بطاقة تمثل جلسة متصفح بمعرّف عشوائي؛ لا نستخدم بصمة خفية لربط الأشخاص أو الأجهزة عبر الجلسات.</div><div style="margin-top:10px">Joudy Game · Analytics</div></div>
-    </aside>
+  <!-- اللاعبين -->
+  <section id="view-players" hidden>
+    <div class="searchbar">
+      <input class="field" id="playerSearch" placeholder="دوّر برقم اللاعب أو الـIP أو الجهاز...">
+      <button class="btn btn-ghost btn-sm" id="exportPlayersBtn">تصدير اللاعبين CSV</button>
+    </div>
+    <div id="playersList"></div>
+    <div class="empty" id="playersEmpty" hidden>مفيش لاعبين لسه.</div>
+  </section>
 
-    <main class="main">
-      <header class="topbar">
-        <div><div class="eyebrow">JOUDY GAME / CONTROL CENTER</div><h1 id="pageTitle">نظرة عامة</h1></div>
-        <div class="top-actions">
-          <select id="periodSelect" class="select" aria-label="الفترة الزمنية"><option value="24h">آخر 24 ساعة</option><option value="7d" selected>آخر 7 أيام</option><option value="30d">آخر 30 يومًا</option><option value="all">كل البيانات المحمّلة</option></select>
-          <button id="refreshButton" class="btn primary"><span>↻</span> تحديث</button>
-          <button id="exportButton" class="btn">↓ تصدير</button>
-          <button id="logoutButton" class="btn icon-btn" title="تسجيل الخروج" aria-label="تسجيل الخروج">⇥</button>
-        </div>
-      </header>
-      <div class="status-line"><span id="statusDot" class="dot loading"></span><span id="statusText">جاري الاتصال...</span><span id="fetchedAt" class="muted"></span></div>
+  <!-- الجلسات -->
+  <section id="view-sessions" hidden>
+    <div class="searchbar">
+      <input class="field" id="sessionSearch" placeholder="دوّر في الجلسات...">
+      <select class="field" id="deviceFilter"><option value="">كل الأجهزة</option></select>
+      <select class="field" id="browserFilter"><option value="">كل المتصفحات</option></select>
+    </div>
+    <div class="card panel" style="padding:6px 16px">
+      <div id="sessionsTable"></div>
+      <div class="empty" id="sessionsEmpty" hidden>مفيش جلسات مطابقة.</div>
+    </div>
+    <div class="foot-note" id="sessionsFoot" hidden></div>
+  </section>
 
-      <section id="view-overview" class="view active">
-        <div id="statsGrid" class="grid stats"></div>
-        <div class="grid section-grid">
-          <article class="card"><div class="section-title"><h2>نشاط اللعبة</h2><small>الأحداث المسجلة خلال آخر 7 أيام</small></div><div id="activityChart" class="chart"></div><div class="legend"><span><i></i> إجمالي الأحداث</span></div></article>
-          <article class="card"><div class="section-title"><h2>توزيع الأجهزة</h2><small>حسب الجلسات المحمّلة</small></div><div id="deviceChart" class="list-bars"></div></article>
-        </div>
-        <div class="grid two-cards">
-          <article class="card"><div class="section-title"><h2>نتائج اللعب</h2><small>فوز وخسارة</small></div><div id="outcomeStats"></div></article>
-          <article class="card"><div class="section-title"><h2>أكثر عناصر التحكم استخدامًا</h2><small>من أحداث النقر المسجلة</small></div><div id="controlChart" class="list-bars"></div></article>
-        </div>
-        <article class="card"><div class="section-title"><h2>أحدث الأحداث</h2><button class="text-link" data-go="events">عرض سجل الأحداث ←</button></div><div id="recentEvents" class="event-list"></div></article>
-        <p id="dataLimitNote" class="page-note"></p>
-      </section>
+  <!-- الأحداث -->
+  <section id="view-events" hidden>
+    <div class="searchbar">
+      <input class="field" id="eventSearch" placeholder="دوّر في الأحداث...">
+      <select class="field" id="eventTypeFilter"><option value="">كل الأنواع</option></select>
+      <button class="btn btn-ghost btn-sm" id="exportJsonBtn">تصدير JSON</button>
+      <button class="btn btn-ghost btn-sm" id="exportCsvBtn">تصدير CSV</button>
+    </div>
+    <div class="card panel" style="padding:6px 16px">
+      <div id="eventList"></div>
+      <div class="empty" id="eventsEmpty" hidden>مفيش أحداث مطابقة.</div>
+    </div>
+    <div class="foot-note" id="eventsFoot" hidden></div>
+  </section>
 
-      <section id="view-sessions" class="view">
-        <div class="panel-heading"><div><h2>الأجهزة والجلسات</h2><p>كل بطاقة تمثل جلسة متصفح مستقلة مع تفاصيل الجهاز المتاحة، ويمكن فتحها لتحليل اللعب.</p></div><span id="sessionCount" class="pill">0 جلسة</span></div>
-        <div class="toolbar"><input id="sessionSearch" class="search" type="search" placeholder="ابحث بمعرّف الجلسة أو الجهاز أو المتصفح"><select id="deviceFilter" class="select filter-select"><option value="">كل الأجهزة</option><option>Android</option><option>iOS</option><option>Windows</option><option>macOS</option><option>Other</option></select><select id="browserFilter" class="select filter-select"><option value="">كل المتصفحات</option><option>Chrome</option><option>Safari</option><option>Firefox</option><option>Edge</option><option>Other</option></select></div>
-        <div id="deviceCards" class="device-grid"></div><p class="page-note">معلومة: كل بطاقة تمثل جلسة متصفح. لا يمكن تمييز جهاز مادي بعينه عبر جلسات مختلفة دون معرّف دائم؛ لذلك لا تستخدم اللوحة بصمة خفية. التفاصيل الدقيقة ستظهر للجلسات الجديدة بعد موافقة اللاعب، وقد يخفي المتصفح موديل الجهاز.</p><article class="card"><div class="section-title"><h2>فهرس الجلسات</h2><small>عرض جدولي مختصر</small></div><div class="table-wrap"><table class="table"><thead><tr><th>الجهاز / المتصفح</th><th>معرّف الجلسة</th><th>آخر نشاط</th><th>اللغة والمنطقة الزمنية</th><th>الشاشة</th><th>الأحداث</th><th>التفاصيل</th></tr></thead><tbody id="sessionsTable"></tbody></table></div><div id="sessionsEmpty" class="empty hidden">لا توجد جلسات تطابق البحث.</div><div id="sessionsFoot" class="page-note"></div></article>
-      </section>
+  <!-- سجل الإجراءات -->
+  <section id="view-audit" hidden>
+    <div class="card panel" style="padding:6px 16px">
+      <div id="auditList"></div>
+      <div class="empty" id="auditEmpty" hidden>لسه مفيش إجراءات مسجلة.</div>
+    </div>
+    <div class="foot-note">سجل الإجراءات بيسجل كل دخول للوحة وكل تصدير وأرشفة، ومبيتحذفش أبدًا.</div>
+  </section>
+</div>
 
-      <section id="view-events" class="view">
-        <div class="panel-heading"><div><h2>سجل الأحداث</h2><p>تفاصيل الأحداث التي أرسلتها اللعبة إلى قاعدة البيانات.</p></div><span id="eventCount" class="pill">0 حدث</span></div>
-        <div class="toolbar"><input id="eventSearch" class="search" type="search" placeholder="ابحث في نوع الحدث أو الجلسة أو تفاصيله"><select id="eventTypeFilter" class="select filter-select"><option value="">كل أنواع الأحداث</option></select></div>
-        <article class="card"><div id="eventList" class="event-list"></div><div id="eventsEmpty" class="empty hidden">لا توجد أحداث تطابق الفلاتر الحالية.</div><div id="eventsFoot" class="page-note"></div></article>
-      </section>
+<!-- مودال تفاصيل -->
+<div class="overlay" id="detailOverlay" hidden>
+  <div class="modal" id="detailModal"></div>
+</div>
 
-      <section id="view-insights" class="view">
-        <div class="panel-heading"><div><h2>تحليل الأداء والمراحل</h2><p>مؤشرات محسوبة من الأحداث المتوفرة فقط.</p></div></div>
-        <div class="grid two-cards">
-          <article class="card"><div class="section-title"><h2>أداء المراحل</h2><small>بداية المرحلة مقابل النتائج</small></div><div class="table-wrap"><table class="table" style="min-width:420px"><thead><tr><th>المرحلة</th><th>مرات البدء</th><th>فوز</th><th>خسارة</th><th>معدل الفوز</th></tr></thead><tbody id="levelsTable"></tbody></table></div><div id="levelsEmpty" class="empty hidden">لا توجد بيانات مراحل كافية بعد.</div></article>
-          <article class="card"><div class="section-title"><h2>المتصفحات المستخدمة</h2><small>من بيانات الجلسات</small></div><div id="browserChart" class="list-bars"></div></article>
-        </div>
-        <div class="grid two-cards">
-          <article class="card"><div class="section-title"><h2>ملخص زمن اللعب</h2><small>من أحداث نهاية الجلسة والنتيجة</small></div><div id="durationInsights"></div></article>
-          <article class="card"><div class="section-title"><h2>مصادر الوصول</h2><small>النطاق المُحيل فقط</small></div><div id="referrerChart" class="list-bars"></div></article>
-        </div>
-        <article class="card"><div class="section-title"><h2>ملاحظات دقة البيانات</h2></div><div id="accuracyNotes" class="page-note"></div></article>
-      </section>
-    </main>
+<!-- مودال تأكيد -->
+<div class="overlay" id="confirmOverlay" hidden>
+  <div class="confirm-card">
+    <h3 id="confirmTitle"></h3>
+    <p id="confirmBody"></p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="confirmCancel">إلغاء</button>
+      <button class="btn btn-danger" id="confirmYes">تأكيد</button>
+    </div>
   </div>
+</div>
 
-  <div id="sessionModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="modal-top"><h3 id="modalTitle">تفاصيل الجلسة</h3><button id="closeModal" class="btn icon-btn" aria-label="إغلاق">×</button></div><div id="sessionDetail"></div></div></div>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div class="toast" id="toast" hidden></div>
 
-  <script>
-    const $ = (id) => document.getElementById(id);
-    const EVENT_LABELS = {
-      session_start:'بدء جلسة',session_end:'إنهاء جلسة',level_start:'بدء مرحلة',game_win:'فوز',game_loss:'خسارة',
-      score_update:'تحديث النتيجة',control_click:'نقرة تحكم',tab_hidden:'مغادرة التبويب',tab_visible:'العودة للتبويب',idle:'فترة خمول',js_error:'خطأ JavaScript'
-    };
-    const TITLES = {overview:'نظرة عامة',sessions:'الجلسات',events:'سجل الأحداث',insights:'تحليل الأداء'};
-    let password = '';
-    let cache = {sessions:[],events:[],meta:{}};
-    let activeView = 'overview';
-    let toastTimer;
-    const number = (v) => Number.isFinite(Number(v)) ? Number(v) : 0;
-    const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-    const formatNumber = (v) => new Intl.NumberFormat('ar-EG').format(number(v));
-    const formatPercent = (v) => `${formatNumber(Math.round(number(v)))}٪`;
-    const formatDate = (value, withTime = true) => {
-      if (!value) return '—'; const d = new Date(value); if (Number.isNaN(d.getTime())) return '—';
-      return new Intl.DateTimeFormat('ar-EG', withTime ? {dateStyle:'medium',timeStyle:'short'} : {weekday:'short',day:'numeric'}).format(d);
-    };
-    const formatDuration = (ms) => {
-      const seconds = Math.max(0, Math.round(number(ms) / 1000));
-      if (!seconds) return '—';
-      const mins = Math.floor(seconds / 60), rem = seconds % 60, hours = Math.floor(mins / 60);
-      return hours ? `${formatNumber(hours)} س ${formatNumber(mins % 60)} د` : mins ? `${formatNumber(mins)} د ${formatNumber(rem)} ث` : `${formatNumber(rem)} ث`;
-    };
-    const toast = (message) => { $('toast').textContent = message; $('toast').classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.remove('show'), 3600); };
-    const setStatus = (state, message) => { $('statusDot').className = `dot ${state || ''}`; $('statusText').textContent = message; };
-    const showLogin = (message = '') => { $('dashboard').classList.add('hidden'); $('loginScreen').classList.remove('hidden'); $('loginError').textContent = message; $('passwordInput').focus(); };
-    async function api(action = 'read') {
-      const response = await fetch('/api/player', {method:'POST',headers:{'content-type':'application/json','x-admin-password':password},body:JSON.stringify({action}),cache:'no-store'});
-      let body = {}; try { body = await response.json(); } catch (_) { body = {}; }
-      if (!response.ok) { const error = new Error(body.error || `HTTP ${response.status}`); error.status = response.status; throw error; }
-      return body;
-    }
-    async function load(first = false) {
-      setStatus('loading','جاري تحديث البيانات...'); $('refreshButton').disabled = true;
-      try {
-        const result = await api('read');
-        cache = {sessions:Array.isArray(result.sessions)?result.sessions:[],events:Array.isArray(result.events)?result.events:[],meta:result.meta || {}};
-        $('loginScreen').classList.add('hidden'); $('dashboard').classList.remove('hidden');
-        renderAll();
-        setStatus('',`تم تحميل ${formatNumber(cache.meta.eventsLoaded ?? cache.events.length)} حدث`);
-        $('fetchedAt').textContent = cache.meta.fetchedAt ? `· آخر تحديث ${formatDate(cache.meta.fetchedAt)}` : '';
-        if (!first) toast('تم تحديث التحليلات بنجاح.');
-      } catch (error) {
-        setStatus('error','تعذر تحميل البيانات');
-        if (error.status === 401) { password = ''; showLogin(error.message); }
-        else if (first) showLogin(error.message);
-        else toast(error.message);
-        throw error;
-      } finally { $('refreshButton').disabled = false; }
-    }
-    function selectedEvents() {
-      const value = $('periodSelect').value; if (value === 'all') return cache.events;
-      const delta = value === '24h' ? 86400000 : value === '30d' ? 30*86400000 : 7*86400000;
-      const cutoff = Date.now() - delta; return cache.events.filter(e => { const t = new Date(e.occurred_at).getTime(); return Number.isFinite(t) && t >= cutoff; });
-    }
-    function selectedSessions() {
-      const value = $('periodSelect').value; if (value === 'all') return cache.sessions;
-      const delta = value === '24h' ? 86400000 : value === '30d' ? 30*86400000 : 7*86400000;
-      const cutoff = Date.now() - delta; return cache.sessions.filter(s => { const t = new Date(s.last_seen_at).getTime(); return Number.isFinite(t) && t >= cutoff; });
-    }
-    const eventLabel = (e) => EVENT_LABELS[e.event_type] || e.event_type || 'حدث غير معروف';
-    const payloadOf = (e) => e && e.payload && typeof e.payload === 'object' ? e.payload : {};
-    const levelOf = (e) => { const v = payloadOf(e).level; return v === undefined || v === null || v === '' ? null : String(v); };
-    const eventDetail = (e) => {
-      const p = payloadOf(e);
-      const bits = [];
-      if (p.level !== undefined && p.level !== null) bits.push(`المرحلة ${p.level}`);
-      if (p.score !== undefined && p.score !== null) bits.push(`النتيجة ${p.score}`);
-      if (p.durationMs !== undefined && p.durationMs !== null) bits.push(`المدة ${formatDuration(p.durationMs)}`);
-      if (p.control) bits.push(`التحكم: ${String(p.control).slice(0,60)}`);
-      if (p.message) bits.push(`التفاصيل: ${String(p.message).slice(0,100)}`);
-      return bits.join(' · ') || 'لا توجد تفاصيل إضافية';
-    };
-    function countBy(items, getter) {
-      const map = new Map(); for (const item of items) { const key = getter(item) || 'غير معروف'; map.set(key,(map.get(key)||0)+1); }
-      return [...map.entries()].sort((a,b)=>b[1]-a[1]);
-    }
-    function renderBars(targetId, pairs, emptyText = 'لا توجد بيانات كافية بعد.') {
-      const target = $(targetId); if (!pairs.length) { target.innerHTML = `<div class="empty">${escapeHTML(emptyText)}</div>`; return; }
-      const max = Math.max(1,...pairs.map(x=>x[1]));
-      target.innerHTML = pairs.slice(0,7).map(([name,value])=>`<div class="list-row"><span class="name" title="${escapeHTML(name)}">${escapeHTML(name)}</span><span class="track"><b style="width:${Math.max(2,(value/max)*100)}%"></b></span><em>${formatNumber(value)}</em></div>`).join('');
-    }
-    function renderActivity(events) {
-      const days = [];
-      for (let i=6;i>=0;i--) { const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-i); const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`; days.push({key,label:formatDate(d,false),count:0}); }
-      const byKey = new Map(days.map(d=>[d.key,d]));
-      for (const e of events) { const d = new Date(e.occurred_at); if (Number.isNaN(d.getTime())) continue; const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`; if (byKey.has(key)) byKey.get(key).count++; }
-      const max = Math.max(1,...days.map(d=>d.count));
-      $('activityChart').innerHTML = days.map(d=>`<div class="bar-group"><span class="bar-value">${formatNumber(d.count)}</span><div class="bar-track"><div class="bar-fill" style="height:${Math.max(2,d.count/max*100)}%"></div></div><span class="bar-label">${escapeHTML(d.label)}</span></div>`).join('');
-    }
-    function renderOutcome(events) {
-      const wins = events.filter(e=>e.event_type==='game_win').length, losses = events.filter(e=>e.event_type==='game_loss').length, total = wins+losses;
-      const rate = total ? wins/total*100 : 0;
-      $('outcomeStats').innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin:8px 0 14px"><div><div style="font-size:27px;font-weight:850;color:var(--green)">${formatPercent(rate)}</div><div class="muted" style="font-size:10px">معدل الفوز من النتائج المسجلة</div></div><div style="text-align:left;font-size:11px;line-height:2"><div><span class="pill win">فوز ${formatNumber(wins)}</span></div><div><span class="pill loss">خسارة ${formatNumber(losses)}</span></div></div></div><div class="track" style="height:11px;display:flex"><b style="width:${rate}%;background:var(--green);border-radius:0"></b><b style="width:${100-rate}%;background:var(--red);border-radius:0"></b></div><div class="page-note">إجمالي النتائج المسجلة: ${formatNumber(total)}. لا تدخل الجلسات التي انتهت دون حدث فوز أو خسارة في هذه النسبة.</div>`;
-    }
-    function renderRecentEvents(events) {
-      const list = [...events].sort((a,b)=>new Date(b.occurred_at)-new Date(a.occurred_at)).slice(0,7);
-      $('recentEvents').innerHTML = list.length ? list.map(e=>`<div class="event-item"><div class="event-time">${escapeHTML(formatDate(e.occurred_at))}</div><div class="event-type">${escapeHTML(eventLabel(e))}</div><div class="event-desc">${escapeHTML(eventDetail(e))}<small>جلسة: ${escapeHTML(String(e.session_id||'—').slice(0,24))}</small></div></div>`).join('') : '<div class="empty">لا توجد أحداث مسجلة في هذه الفترة.</div>';
-    }
-    function renderStats(sessions, events) {
-      const wins = events.filter(e=>e.event_type==='game_win').length, losses = events.filter(e=>e.event_type==='game_loss').length, outcomes = wins+losses;
-      const ends = events.filter(e=>e.event_type==='session_end' && number(payloadOf(e).durationMs)>0);
-      const avgDuration = ends.length ? ends.reduce((sum,e)=>sum+number(payloadOf(e).durationMs),0)/ends.length : 0;
-      const averageScoreEvents = events.filter(e=>e.event_type==='game_win' && payloadOf(e).score !== undefined);
-      const avgScore = averageScoreEvents.length ? averageScoreEvents.reduce((sum,e)=>sum+number(payloadOf(e).score),0)/averageScoreEvents.length : null;
-      const cards = [
-        ['الجلسات','◎',sessions.length,'جلسات ضمن الفترة المختارة','#8daeff'],
-        ['الأحداث','⌁',events.length,'أحداث وصلت إلى قاعدة البيانات','#75d2df'],
-        ['مرات الفوز','✦',wins,'نتائج فوز مسجلة','#73d6ac'],
-        ['مرات الخسارة','↘',losses,'نتائج خسارة مسجلة','#ff8290'],
-        ['معدل الفوز','％',outcomes?formatPercent(wins/outcomes*100):'—',`${formatNumber(outcomes)} نتيجة محسوبة`,'#e9bd68'],
-        ['متوسط الجلسة','◷',avgDuration?formatDuration(avgDuration):'—',`${formatNumber(ends.length)} نهاية جلسة مرصودة`,'#9eaee0'],
-      ];
-      $('statsGrid').innerHTML = cards.map(([label,icon,value,sub,color])=>`<article class="card stat" style="--glow:${color}22"><div class="stat-head"><span>${label}</span><span class="stat-icon">${icon}</span></div><div class="stat-value">${typeof value==='number'?formatNumber(value):escapeHTML(value)}</div><div class="stat-sub">${escapeHTML(sub)}</div></article>`).join('');
-      if (avgScore !== null) $('statsGrid').insertAdjacentHTML('beforeend',`<article class="card stat" style="--glow:#b5a0e8"><div class="stat-head"><span>متوسط نتيجة الفوز</span><span class="stat-icon">★</span></div><div class="stat-value">${formatNumber(avgScore.toFixed(1))}</div><div class="stat-sub">من أحداث الفوز التي تحتوي على نتيجة</div></article>`);
-    }
-    function renderOverview() {
-      const sessions = selectedSessions(), events = selectedEvents();
-      renderStats(sessions,events); renderActivity(cache.events); renderBars('deviceChart',countBy(sessions,s=>s.device||'غير معروف'));
-      renderBars('controlChart',countBy(events.filter(e=>e.event_type==='control_click'),e=>payloadOf(e).control||'غير محدد'));
-      renderOutcome(events); renderRecentEvents(events);
-      const m=cache.meta||{}; const limits=[];
-      if(m.sessionsTruncated) limits.push(`تم الوصول إلى حد تحميل الجلسات (${formatNumber(m.sessionsLoaded)} من ${formatNumber(m.sessionsTotal)}).`);
-      if(m.eventsTruncated) limits.push(`تم الوصول إلى حد تحميل الأحداث (${formatNumber(m.eventsLoaded)} من ${formatNumber(m.eventsTotal)}).`);
-      if(!limits.length) limits.push(`المحمّل حاليًا: ${formatNumber(m.sessionsLoaded??cache.sessions.length)} جلسة و${formatNumber(m.eventsLoaded??cache.events.length)} حدث. قد يتأخر ظهور بعض الأحداث حتى تصل من جهاز اللاعب.`);
-      $('dataLimitNote').textContent = limits.join(' ');
-    }
-    function deviceIcon(value) {
-      const v=String(value||'');
-      if(/iPhone|iPad|Apple/i.test(v)) return '📱';
-      if(/Samsung|Android|Xiaomi|Redmi|POCO|OPPO|Google Pixel|Huawei|Honor|Vivo|OnePlus/i.test(v)) return '📱';
-      return '💻';
-    }
-    function sessionStats(sid, session) {
-      const events=cache.events.filter(e=>e.session_id===sid);
-      const wins=events.filter(e=>e.event_type==='game_win').length;
-      const losses=events.filter(e=>e.event_type==='game_loss').length;
-      const ended=events.find(e=>e.event_type==='session_end');
-      const duration=ended ? number(payloadOf(ended).durationMs) : (session?.first_seen_at && session?.last_seen_at ? Math.max(0,new Date(session.last_seen_at)-new Date(session.first_seen_at)) : 0);
-      const lastLevel=[...events].sort((a,b)=>new Date(b.occurred_at)-new Date(a.occurred_at)).map(e=>payloadOf(e).level).find(v=>v!==undefined&&v!==null);
-      return {events,wins,losses,duration,lastLevel};
-    }
-    function renderDeviceCards(rows) {
-      const target=$('deviceCards');
-      if(!rows.length){target.innerHTML='<div class="empty card">لا توجد أجهزة أو جلسات تطابق البحث.</div>';return;}
-      target.innerHTML=rows.slice(0,100).map(s=>{
-        const sid=String(s.session_id||''), st=sessionStats(sid,s);
-        const title=String(s.device||'جهاز غير معروف');
-        const duration=st.duration?`${formatDuration(st.duration)}${cache.events.some(e=>e.session_id===sid&&e.event_type==='session_end')?'':' تقريبًا'}`:'—';
-        return `<button type="button" class="device-card" data-session="${escapeHTML(sid)}"><div class="device-card-head"><span class="device-icon">${deviceIcon(title)}</span><div><strong>${escapeHTML(title)}</strong><small>${escapeHTML(s.browser||'متصفح غير معروف')} · ${escapeHTML(s.timezone||'منطقة زمنية غير معروفة')}</small></div></div><div class="mono" style="font-size:10px;color:#8fa1b8">${escapeHTML(sid.slice(0,25))}</div><div class="device-meta"><div><span>آخر نشاط</span><b>${escapeHTML(formatDate(s.last_seen_at))}</b></div><div><span>مدة مرصودة</span><b>${escapeHTML(duration)}</b></div><div><span>فوز / خسارة</span><b>${formatNumber(st.wins)} / ${formatNumber(st.losses)}</b></div><div><span>أحداث مسجلة</span><b>${formatNumber(st.events.length)}</b></div></div><div class="page-note">${escapeHTML(s.screen||'—')} · ${escapeHTML(s.orientation||'')} · ${escapeHTML(s.language||'')}</div><span class="pill info" style="margin-top:10px">فتح تفاصيل الجلسة ←</span></button>`;
-      }).join('');
-    }
-    function renderSessions() {
-      const q=$('sessionSearch').value.trim().toLowerCase(), device=$('deviceFilter').value, browser=$('browserFilter').value;
-      const rows=selectedSessions().filter(s=>`${s.session_id||''} ${s.player_id||''} ${s.device||''} ${s.browser||''} ${s.referrer_host||''}`.toLowerCase().includes(q) && (!device||String(s.device||'').includes(device)) && (!browser||String(s.browser||'').includes(browser)));
-      $('sessionCount').textContent=`${formatNumber(rows.length)} جلسة`;
-      renderDeviceCards(rows);
-      const shown=rows.slice(0,100);
-      $('sessionsTable').innerHTML=shown.map(s=>{
-        const sid=String(s.session_id||''), evs=cache.events.filter(e=>e.session_id===sid);
-        return `<tr><td><strong>${escapeHTML(s.device||'غير معروف')}</strong><div class="muted">${escapeHTML(s.browser||'متصفح غير معروف')}</div></td><td class="mono">${escapeHTML(sid.slice(0,22)||'—')}</td><td>${escapeHTML(formatDate(s.last_seen_at))}</td><td>${escapeHTML(s.language||'—')}<div class="muted">${escapeHTML(s.timezone||'—')}</div></td><td>${escapeHTML(s.screen||'—')}<div class="muted">${escapeHTML(s.orientation||'')}</div></td><td>${formatNumber(evs.length)}</td><td><button class="text-link" data-session="${escapeHTML(sid)}">عرض التفاصيل ←</button></td></tr>`;
-      }).join('');
-      $('sessionsEmpty').classList.toggle('hidden',shown.length>0);
-      $('sessionsFoot').textContent=rows.length>shown.length?`يتم عرض أول ${formatNumber(shown.length)} جلسة من ${formatNumber(rows.length)} جلسة مطابقة.`:`عدد الجلسات المطابقة: ${formatNumber(rows.length)}.`;
-    }
-    function renderEvents() {
-      const q=$('eventSearch').value.trim().toLowerCase(), type=$('eventTypeFilter').value;
-      const rows=selectedEvents().filter(e=>`${e.event_type||''} ${e.session_id||''} ${e.player_id||''} ${JSON.stringify(payloadOf(e))}`.toLowerCase().includes(q) && (!type||e.event_type===type)).sort((a,b)=>new Date(b.occurred_at)-new Date(a.occurred_at));
-      $('eventCount').textContent=`${formatNumber(rows.length)} حدث`;
-      $('eventList').innerHTML=rows.slice(0,150).map(e=>`<div class="event-item"><div class="event-time">${escapeHTML(formatDate(e.occurred_at))}</div><div class="event-type">${escapeHTML(eventLabel(e))}</div><div class="event-desc">${escapeHTML(eventDetail(e))}<small>جلسة: ${escapeHTML(String(e.session_id||'—'))}</small></div></div>`).join('');
-      $('eventsEmpty').classList.toggle('hidden',rows.length>0);
-      $('eventsFoot').textContent=rows.length>150?`يتم عرض أحدث 150 حدثًا من ${formatNumber(rows.length)} حدث مطابق.`:`عدد الأحداث المطابقة: ${formatNumber(rows.length)}.`;
-    }
-    function renderInsights() {
-      const sessions=selectedSessions(), events=selectedEvents();
-      const levels=new Map();
-      for(const e of events){ const level=levelOf(e); if(level===null) continue; if(!levels.has(level)) levels.set(level,{starts:0,wins:0,losses:0}); const x=levels.get(level); if(e.event_type==='level_start')x.starts++; if(e.event_type==='game_win')x.wins++; if(e.event_type==='game_loss')x.losses++; }
-      const sorted=[...levels.entries()].sort((a,b)=>Number(a[0])-Number(b[0]));
-      $('levelsTable').innerHTML=sorted.map(([level,x])=>{const total=x.wins+x.losses,rate=total?x.wins/total*100:null;return `<tr><td><strong>${escapeHTML(level)}</strong></td><td>${formatNumber(x.starts)}</td><td><span class="pill win">${formatNumber(x.wins)}</span></td><td><span class="pill loss">${formatNumber(x.losses)}</span></td><td>${rate===null?'—':formatPercent(rate)}</td></tr>`}).join('');
-      $('levelsEmpty').classList.toggle('hidden',sorted.length>0);
-      renderBars('browserChart',countBy(sessions,s=>s.browser||'غير معروف'));
-      renderBars('referrerChart',countBy(sessions,s=>s.referrer_host||'مباشر'));
-      const ends=events.filter(e=>e.event_type==='session_end'&&number(payloadOf(e).durationMs)>0).map(e=>number(payloadOf(e).durationMs));
-      const roundCount=events.filter(e=>['game_win','game_loss'].includes(e.event_type)).length;
-      const durations=events.filter(e=>['game_win','game_loss'].includes(e.event_type)&&number(payloadOf(e).durationMs)>0).map(e=>number(payloadOf(e).durationMs));
-      const avg=(arr)=>arr.length?arr.reduce((a,b)=>a+b,0)/arr.length:0;
-      const scores=events.filter(e=>e.event_type==='game_win'&&payloadOf(e).score!==undefined).map(e=>number(payloadOf(e).score));
-      $('durationInsights').innerHTML=`<div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><div><div class="muted" style="font-size:10px">متوسط الجلسة المكتملة</div><div style="font-size:22px;font-weight:850;margin-top:5px">${ends.length?formatDuration(avg(ends)):'—'}</div><div class="page-note">${formatNumber(ends.length)} حدث نهاية جلسة</div></div><div><div class="muted" style="font-size:10px">متوسط مدة نتيجة اللعب</div><div style="font-size:22px;font-weight:850;margin-top:5px">${durations.length?formatDuration(avg(durations)):'—'}</div><div class="page-note">${formatNumber(durations.length)} نتيجة بها مدة</div></div><div><div class="muted" style="font-size:10px">متوسط نقاط الفوز</div><div style="font-size:22px;font-weight:850;margin-top:5px">${scores.length?formatNumber(avg(scores).toFixed(1)):'—'}</div><div class="page-note">${formatNumber(scores.length)} فوزًا به نتيجة</div></div><div><div class="muted" style="font-size:10px">إجمالي نتائج اللعب</div><div style="font-size:22px;font-weight:850;margin-top:5px">${formatNumber(roundCount)}</div><div class="page-note">فوز وخسارة فقط</div></div></div>`;
-      $('accuracyNotes').innerHTML=`<ul style="padding-right:18px;margin:0"><li>معرّف اللاعب الحالي مؤقت ومرتبط بالجلسة؛ لا يمكن استنتاج عدد الأشخاص الفعلي أو ربط جلسات منفصلة بالشخص نفسه.</li><li>معدل الفوز محسوب من أحداث الفوز والخسارة المسجلة فقط، وليس من كل مرات فتح اللعبة.</li><li>متوسط مدة الجلسة يعتمد على حدث session_end. إغلاق المتصفح أو انقطاع الاتصال قد يمنع تسجيله.</li><li>تُعرض شركة/موديل الجهاز فقط عندما تكون معلنة داخل User-Agent؛ بعض المتصفحات تخفي الموديل، خصوصًا أجهزة iPhone.</li><li>لا نجمع عنوان IP أو GPS أو المدينة أو كشف VPN أو إحداثيات اللمس أو بصمة جهاز أو بطارية. المنطقة الزمنية واللغة ليستا موقعًا جغرافيًا مؤكدًا.</li><li>تحليل المرحلة يعتمد على وجود رقم المرحلة داخل الحدث؛ الأحداث التي لا تحتوي عليه لا تدخل في جدول المراحل.</li><li>كل الأرقام مرتبطة بالفترة المختارة وبحدود البيانات التي تم تحميلها من Supabase.</li></ul><div class="danger-zone"><div><strong>حذف بيانات التحليلات</strong><span>سيتم حذف كل الجلسات والأحداث نهائيًا من قاعدة البيانات، ولا يمكن التراجع.</span></div><button id="deleteDataButton" class="btn danger">حذف جميع البيانات</button></div>`;
-    }
-    function renderAll() { renderOverview(); renderSessions(); renderEvents(); renderInsights(); }
-    function switchView(name) {
-      if(!TITLES[name])return; activeView=name; document.querySelectorAll('.view').forEach(el=>el.classList.toggle('active',el.id===`view-${name}`));
-      document.querySelectorAll('.nav button').forEach(el=>el.classList.toggle('active',el.dataset.view===name)); $('pageTitle').textContent=TITLES[name];
-    }
-    function openSession(sid) {
-      const session=cache.sessions.find(s=>s.session_id===sid); if(!session)return;
-      const events=cache.events.filter(e=>e.session_id===sid).sort((a,b)=>new Date(a.occurred_at)-new Date(b.occurred_at));
-      const start=events.find(e=>e.event_type==='session_start');
-      const end=[...events].reverse().find(e=>e.event_type==='session_end');
-      const p=payloadOf(start||{}), endPayload=payloadOf(end||{});
-      const wins=events.filter(e=>e.event_type==='game_win').length, losses=events.filter(e=>e.event_type==='game_loss').length;
-      const clicks=events.filter(e=>e.event_type==='control_click');
-      const idle=events.filter(e=>e.event_type==='idle').length;
-      const tabHides=events.filter(e=>e.event_type==='tab_hidden').length;
-      const duration=number(endPayload.durationMs) || (session.first_seen_at&&session.last_seen_at ? Math.max(0,new Date(session.last_seen_at)-new Date(session.first_seen_at)) : 0);
-      const controls=countBy(clicks,e=>payloadOf(e).control||'عنصر غير مسمى');
-      const lastLevel=[...events].reverse().map(e=>payloadOf(e).level).find(v=>v!==undefined&&v!==null);
-      const source=session.utm_source||session.referrer_host||'مباشر / غير معروف';
-      $('modalTitle').textContent='تفاصيل الجهاز والجلسة';
-      $('sessionDetail').innerHTML=`<div class="card"><div class="device-card-head"><span class="device-icon">${deviceIcon(session.device)}</span><div><strong>${escapeHTML(session.device||'جهاز غير معروف')}</strong><small>${escapeHTML(session.browser||'متصفح غير معروف')} · ${escapeHTML(p.deviceType||'نوع الجهاز غير متاح')}</small></div></div><div class="mono" style="font-size:11px;overflow-wrap:anywhere">${escapeHTML(sid)}</div></div><div class="detail-stats"><div class="detail-stat"><span>مدة الجلسة</span><strong>${duration?escapeHTML(formatDuration(duration)):'—'}</strong></div><div class="detail-stat"><span>الفوز</span><strong style="color:var(--green)">${formatNumber(wins)}</strong></div><div class="detail-stat"><span>الخسارة</span><strong style="color:var(--red)">${formatNumber(losses)}</strong></div><div class="detail-stat"><span>الأحداث</span><strong>${formatNumber(events.length)}</strong></div></div><div class="grid two-cards"><div class="card"><div class="section-title"><h2>تفاصيل الجهاز</h2></div><div class="page-note" style="font-size:12px"><b>الشركة:</b> ${escapeHTML(p.manufacturer||'غير متاحة')}<br><b>الموديل:</b> ${escapeHTML(p.model||'المتصفح لم يعلنه')}<br><b>النظام:</b> ${escapeHTML([p.osName,p.osVersion].filter(Boolean).join(' ')||'—')}<br><b>المتصفح:</b> ${escapeHTML(session.browser||'—')}<br><b>نوع الجهاز:</b> ${escapeHTML(p.deviceType||'—')}</div></div><div class="card"><div class="section-title"><h2>بيئة التشغيل والمنطقة</h2></div><div class="page-note" style="font-size:12px"><b>الشاشة:</b> ${escapeHTML(session.screen||'—')}<br><b>الاتجاه:</b> ${escapeHTML(session.orientation||'—')}<br><b>كثافة العرض DPR:</b> ${escapeHTML(session.dpr??'—')}<br><b>اللغة:</b> ${escapeHTML(session.language||'—')}<br><b>المنطقة الزمنية:</b> ${escapeHTML(session.timezone||'—')}<br><b>مصدر الزيارة:</b> ${escapeHTML(source)}<br><b>تحميل الصفحة:</b> ${session.load_ms?formatNumber(session.load_ms)+' ms':'—'}</div></div></div><div class="detail-section"><h4>ملخص اللعب والسلوك داخل الجلسة</h4><div class="page-note" style="font-size:12px">بدأت: ${escapeHTML(formatDate(session.first_seen_at||start?.occurred_at))}<br>آخر نشاط: ${escapeHTML(formatDate(session.last_seen_at))}<br>آخر مرحلة مسجلة: ${escapeHTML(lastLevel??'غير مسجلة')}<br>آخر حدث قبل النهاية: ${escapeHTML(endPayload.lastEvent||'غير محدد')}<br>فترات الخمول المسجلة: ${formatNumber(idle)}<br>مغادرات التبويب المسجلة: ${formatNumber(tabHides)}<br>نقرات عناصر التحكم المسجلة: ${formatNumber(clicks.length)}</div></div><div class="detail-section"><h4>الأزرار وعناصر التحكم المستخدمة</h4><div class="control-chips">${controls.length?controls.map(([name,count])=>`<span class="pill info">${escapeHTML(name)} · ${formatNumber(count)}</span>`).join(''):'<span class="muted">لا توجد نقرات مسجلة.</span>'}</div></div><div class="detail-section"><h4>التسلسل الزمني للأحداث</h4><div class="event-list">${events.length?events.slice(-180).reverse().map(e=>`<div class="event-item"><div class="event-time">${escapeHTML(formatDate(e.occurred_at))}</div><div class="event-type">${escapeHTML(eventLabel(e))}</div><div class="event-desc">${escapeHTML(eventDetail(e))}</div></div>`).join(''):'<div class="empty">لا توجد أحداث محمّلة لهذه الجلسة.</div>'}</div></div><p class="page-note">ملاحظة الخصوصية والدقة: هذه جلسة متصفح بمعرّف عشوائي، وليست إثباتًا لهوية شخص أو جهاز مادي فريد. الموديل الدقيق قد لا يعلنه المتصفح. لا يتم جمع IP أو GPS أو إحداثيات اللمس أو بصمة الجهاز أو معلومات البطارية.</p>`;
-      $('sessionModal').classList.add('show');
-    }
-    function download(name, content, type) {
-      const blob=new Blob([content],{type}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000);
-    }
-    function csv(rows, columns) {
-      const cell=(v)=>`"${String(v??'').replace(/"/g,'""')}"`;
-      return '\uFEFF'+[columns.map(c=>cell(c.label)).join(','),...rows.map(r=>columns.map(c=>cell(c.get(r))).join(','))].join('\r\n');
-    }
-    function exportData() {
-      const choice=window.prompt('اكتب نوع التصدير: 1 = تقرير JSON، 2 = الجلسات CSV، 3 = الأحداث CSV','1');
-      if(choice==='1')download('joudy-analytics-report.json',JSON.stringify({meta:cache.meta,sessions:selectedSessions(),events:selectedEvents()},null,2),'application/json;charset=utf-8');
-      else if(choice==='2')download('joudy-sessions.csv',csv(selectedSessions(),[{label:'session_id',get:r=>r.session_id},{label:'player_id',get:r=>r.player_id},{label:'last_seen_at',get:r=>r.last_seen_at},{label:'device',get:r=>r.device},{label:'browser',get:r=>r.browser},{label:'language',get:r=>r.language},{label:'timezone',get:r=>r.timezone},{label:'screen',get:r=>r.screen},{label:'referrer_host',get:r=>r.referrer_host}]),'text/csv;charset=utf-8');
-      else if(choice==='3')download('joudy-events.csv',csv(selectedEvents(),[{label:'occurred_at',get:r=>r.occurred_at},{label:'event_type',get:r=>r.event_type},{label:'player_id',get:r=>r.player_id},{label:'session_id',get:r=>r.session_id},{label:'payload',get:r=>JSON.stringify(payloadOf(r))}]),'text/csv;charset=utf-8');
-    }
+<script>
+(function(){
+'use strict';
+const API = '/api/player';
+const TZ = 'Africa/Cairo';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = t => t ? new Date(t).toLocaleString('ar-EG', {dateStyle:'medium', timeStyle:'short', timeZone:TZ}) : '—';
+const fmtDay = t => t ? new Date(t).toLocaleDateString('ar-EG', {dateStyle:'medium', timeZone:TZ}) : '—';
+const ago = t => {
+  if (!t) return 'لسه ما دخلش';
+  const m = Math.floor((Date.now() - new Date(t).getTime()) / 60000);
+  if (m < 2) return 'دلوقتي';
+  if (m < 60) return `من ${m} دقيقة`;
+  const h = Math.floor(m / 60);
+  if (h < 24) return `من ${h} ساعة`;
+  const d = Math.floor(h / 24);
+  return d === 1 ? 'إمبارح' : `من ${d} يوم`;
+};
+const short = id => String(id || '').slice(0, 8);
+const EV_AR = {
+  session_start:'بداية جلسة', session_end:'نهاية جلسة', level_start:'بدأ مرحلة', game_win:'فاز',
+  game_loss:'خسر', score_update:'تحديث نقاط', control_click:'ضغط زرار', tab_hidden:'ساب التاب',
+  tab_visible:'رجع للتاب', idle:'خامل', js_error:'خطأ في اللعبة', device_details:'تفاصيل جهاز'
+};
+const AUDIT_AR = { login:'تسجيل دخول للوحة', export_json:'تصدير JSON', export_csv:'تصدير CSV', view_profile:'فتح بروفايل لاعب', archive_player:'أرشفة لاعب' };
 
-    $('loginForm').addEventListener('submit',async(e)=>{e.preventDefault();password=$('passwordInput').value;$('loginButton').disabled=true;$('loginButton').textContent='جارٍ التحقق...';$('loginError').textContent='';try{await load(true);}catch(error){if(error.status!==401)$('loginError').textContent=error.message;password='';}finally{$('loginButton').disabled=false;$('loginButton').innerHTML='دخول آمن <span>←</span>';$('passwordInput').value='';}});
-    $('refreshButton').addEventListener('click',()=>load(false).catch(()=>{}));
-    $('logoutButton').addEventListener('click',()=>{password='';cache={sessions:[],events:[],meta:{}};showLogin('تم تسجيل الخروج.');});
-    $('periodSelect').addEventListener('change',renderAll);
-    $('sessionSearch').addEventListener('input',renderSessions); $('deviceFilter').addEventListener('change',renderSessions); $('browserFilter').addEventListener('change',renderSessions);
-    $('eventSearch').addEventListener('input',renderEvents); $('eventTypeFilter').addEventListener('change',renderEvents);
-    document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));
-    document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.go)));
-    const openSessionFromClick=(e)=>{const b=e.target.closest('[data-session]');if(b)openSession(b.dataset.session);}; $('sessionsTable').addEventListener('click',openSessionFromClick); $('deviceCards').addEventListener('click',openSessionFromClick);
-    $('closeModal').addEventListener('click',()=>$('sessionModal').classList.remove('show'));
-    $('sessionModal').addEventListener('click',(e)=>{if(e.target===$('sessionModal'))$('sessionModal').classList.remove('show');});
-    $('exportButton').addEventListener('click',exportData);
-    $('deleteDataButton').addEventListener('click',async()=>{if(!window.confirm('هذا الإجراء سيمسح كل سجلات التحليلات نهائيًا. هل تريد المتابعة؟'))return;const confirmText=window.prompt('للتأكيد اكتب DELETE ALL بالحروف الإنجليزية:');if(confirmText!=='DELETE ALL'){toast('تم إلغاء الحذف.');return;}const button=$('deleteDataButton');button.disabled=true;try{await api('delete');toast('تم حذف جميع سجلات التحليلات.');await load(true);}catch(error){toast(error.message);}finally{button.disabled=false;}});
-    const eventTypes=[...new Set(Object.keys(EVENT_LABELS))]; $('eventTypeFilter').insertAdjacentHTML('beforeend',eventTypes.map(t=>`<option value="${t}">${EVENT_LABELS[t]}</option>`).join(''));
-  </script>
+let password = sessionStorage.getItem('joudy_admin_pw') || '';
+let data = { sessions: [], events: [], profiles: [], audit: [], meta: {} };
+let view = 'overview';
+let confirmRun = null;
+
+
+/* ---------- api ---------- */
+async function api(action, extra){
+  const res = await fetch(API, { method:'POST', headers:{ 'content-type':'application/json', 'x-admin-password':password }, body:JSON.stringify({ action, ...(extra||{}) }) });
+  if (res.status === 401) throw Object.assign(new Error('كلمة المرور غير صحيحة'), { auth:true });
+  if (!res.ok) throw new Error((await res.json().catch(()=>({}))).error || 'حصل خطأ في التحميل');
+  return res.json();
+}
+async function load(){
+  setStatus(true);
+  try {
+    data = await api('read');
+    $('fetchedAt').textContent = 'آخر تحديث ' + fmt(data.meta.fetchedAt);
+    renderAll();
+  } catch (e) {
+    setStatus(false);
+    if (e.auth) { logout(); $('loginError').textContent = e.message; }
+    else toast(e.message || 'تعذر تحميل البيانات');
+  }
+}
+function setStatus(ok){
+  $('statusDot').classList.toggle('err', !ok);
+  $('statusText').textContent = ok ? 'متصل' : 'خطأ';
+}
+function toast(t){
+  const el = $('toast'); el.textContent = t; el.hidden = false;
+  clearTimeout(toast._t); toast._t = setTimeout(() => { el.hidden = true; }, 3500);
+}
+
+/* ---------- helpers ---------- */
+const periodDays = () => $('periodSelect').value;
+const inPeriod = iso => {
+  const p = periodDays();
+  if (p === 'all') return true;
+  return new Date(iso).getTime() >= Date.now() - Number(p) * 864e5;
+};
+const ONLINE_MS = 5 * 60 * 1000;
+function playerMap(){
+  // Union of profile rows and ids seen in sessions, so old players show even before the profiles table fills.
+  const map = new Map();
+  for (const p of data.profiles) map.set(p.player_id, { ...p, sessionCount:0, eventCount:0, ips:new Set(), devices:new Set() });
+  for (const s of data.sessions) {
+    let m = map.get(s.player_id);
+    if (!m) { m = { player_id:s.player_id, first_seen_at:s.first_seen_at, last_seen_at:s.last_seen_at, last_ip:null, last_device:null, last_browser:null, archived:false, sessionCount:0, eventCount:0, ips:new Set(), devices:new Set() }; map.set(s.player_id, m); }
+    m.sessionCount++;
+    if (s.ip_address) m.ips.add(s.ip_address);
+    if (s.device) m.devices.add(s.device);
+    if (!m.last_seen_at || s.last_seen_at > m.last_seen_at) { m.last_seen_at = s.last_seen_at; m.last_ip = s.ip_address || m.last_ip; m.last_device = s.device || m.last_device; m.last_browser = s.browser || m.last_browser; }
+    if (!m.first_seen_at || s.first_seen_at < m.first_seen_at) m.first_seen_at = s.first_seen_at;
+  }
+  for (const e of data.events) { const m = map.get(e.player_id); if (m) m.eventCount++; }
+  return map;
+}
+function dist(items, keyFn){
+  const counts = new Map();
+  for (const it of items) { const k = keyFn(it) || 'غير معروف'; counts.set(k, (counts.get(k)||0)+1); }
+  return [...counts.entries()].sort((a,b) => b[1]-a[1]).slice(0,8);
+}
+function distHtml(rows, total){
+  if (!rows.length) return '<div class="empty">مفيش بيانات لسه.</div>';
+  const max = rows[0][1] || 1;
+  return rows.map(([k,v]) => `<div class="dist-row"><span class="name" title="${esc(k)}">${esc(k)}</span><span class="track"><span class="fillb" style="width:${Math.round(v/max*100)}%"></span></span><span class="cnt num">${v}</span></div>`).join('');
+}
+function evLabel(e){
+  let s = EV_AR[e.event_type] || e.event_type;
+  const p = e.payload || {};
+  if (e.event_type === 'level_start' && p.level) s += ' ' + p.level;
+  if ((e.event_type === 'game_win' || e.event_type === 'game_loss') && p.level) s += ' (مرحلة ' + p.level + (p.score != null ? '، ' + p.score + ' نقطة' : '') + ')';
+  if (e.event_type === 'score_update' && p.score != null) s += ': ' + p.score;
+  if (e.event_type === 'control_click' && p.control) s += ': ' + p.control;
+  if (e.event_type === 'js_error' && p.message) s += ': ' + String(p.message).slice(0,80);
+  return s;
+}
+
+/* ---------- render ---------- */
+function renderAll(){
+  renderOverview(); renderPlayers(); renderSessions(); renderEvents(); renderAudit();
+}
+function renderOverview(){
+  const sessions = data.sessions.filter(s => inPeriod(s.first_seen_at)), events = data.events.filter(e => inPeriod(e.occurred_at));
+  const players = playerMap();
+  const wins = events.filter(e => e.event_type === 'game_win').length;
+  const losses = events.filter(e => e.event_type === 'game_loss').length;
+  const dayAgo = Date.now() - 864e5, weekAgo = Date.now() - 7*864e5;
+  const onlineNow = new Set(data.sessions.filter(s => Date.now() - new Date(s.last_seen_at).getTime() < ONLINE_MS).map(s => s.player_id)).size;
+  const activeToday = new Set(sessions.filter(s => new Date(s.last_seen_at).getTime() > dayAgo).map(s => s.player_id)).size;
+  const activeWeek = new Set(sessions.filter(s => new Date(s.last_seen_at).getTime() > weekAgo).map(s => s.player_id)).size;
+  const errCount = events.filter(e => e.event_type === 'js_error').length;
+  const ends = events.filter(e => e.event_type === 'session_end' && e.payload && e.payload.durationMs);
+  const avgDur = ends.length ? Math.round(ends.reduce((a,e) => a + e.payload.durationMs, 0) / ends.length / 60000) : 0;
+  $('statsGrid').innerHTML = [
+    ['أونلاين دلوقتي', onlineNow, 'نشط في آخر ٥ دقايق'],
+    ['اللاعبين', players.size, 'بروفايل مسجل'],
+    ['الجلسات', sessions.length, data.meta.sessionsTruncated ? 'آخر ' + (data.meta.sessionsLimit||'') : 'كل الجلسات'],
+    ['الأحداث', events.length, ''],
+    ['معدل الفوز', (wins+losses ? Math.round(wins/(wins+losses)*100) : 0) + '%', wins + ' فوز / ' + losses + ' خسارة'],
+    ['نشطين النهارده', activeToday, 'آخر ٢٤ ساعة'],
+    ['نشطين الأسبوع ده', activeWeek, 'آخر ٧ أيام'],
+    ['متوسط الجلسة', avgDur + ' د', 'من جلسات اتقفلت صح'],
+    ['أخطاء JS', errCount, errCount ? 'راجع قسم الأخطاء تحت' : 'ولا خطأ'],
+  ].map(([l,v,s]) => `<div class="card stat"><div class="l">${l}</div><div class="v num">${v}</div><div class="s">${s||''}</div></div>`).join('');
+
+  // daily activity, last 14 days by session first_seen
+  const days = [];
+  for (let i = 13; i >= 0; i--) {
+    const d = new Date(Date.now() - i*864e5);
+    const key = d.toLocaleDateString('en-CA', {timeZone:TZ});
+    days.push({ key, label: d.toLocaleDateString('ar-EG', {day:'numeric', month:'numeric', timeZone:TZ}), n:0 });
+  }
+  const idx = new Map(days.map((d,i) => [d.key,i]));
+  for (const s of sessions) { const k = new Date(s.first_seen_at).toLocaleDateString('en-CA', {timeZone:TZ}); const i = idx.get(k); if (i != null) days[i].n++; }
+  const max = Math.max(1, ...days.map(d => d.n));
+  $('activityChart').innerHTML = days.map(d => `<div class="b" title="${d.label}: ${d.n} جلسة"><div class="fill" style="height:${Math.round(d.n/max*100)}%"></div><div class="d">${d.label}</div></div>`).join('');
+
+  // peak hours (Cairo local)
+  const hours = Array.from({length:24}, () => 0);
+  for (const s of sessions) hours[Number(new Date(s.first_seen_at).toLocaleString('en-US', {hour:'numeric', hour12:false, timeZone:TZ})) % 24]++;
+  const hmax = Math.max(1, ...hours);
+  $('hoursChart').innerHTML = hours.map((n,h) => `<div class="b" title="${h}:00 — ${n} جلسة"><div class="fill" style="height:${Math.round(n/hmax*100)}%"></div><div class="d">${h % 3 === 0 ? h : ''}</div></div>`).join('');
+
+  const countryName = code => { try { return code ? new Intl.DisplayNames(['ar'], {type:'region'}).of(code) || code : 'غير معروف'; } catch { return code || 'غير معروف'; } };
+  $('deviceChart').innerHTML = distHtml(dist(sessions, s => s.device), sessions.length);
+  $('browserChart').innerHTML = distHtml(dist(sessions, s => s.browser), sessions.length);
+  $('geoChart').innerHTML = distHtml(dist(sessions.filter(s => s.country), s => countryName(s.country) + (s.city ? ' — ' + s.city : '')), sessions.length);
+  $('referrerChart').innerHTML = distHtml(dist(sessions, s => s.referrer_host), sessions.length);
+
+  // controls
+  const ctrl = new Map();
+  for (const e of events) if (e.event_type === 'control_click' && e.payload && e.payload.control) ctrl.set(e.payload.control, Math.max(ctrl.get(e.payload.control) || 0, Number(e.payload.count) || 1));
+  $('controlChart').innerHTML = distHtml([...ctrl.entries()].sort((a,b) => b[1]-a[1]).slice(0,8), events.length);
+
+  // js errors
+  const errs = events.filter(e => e.event_type === 'js_error').slice(0, 10);
+  $('errorList').innerHTML = errs.length ? errs.map(e => `<div class="trow" style="grid-template-columns:1fr auto"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc((e.payload && e.payload.message) || 'خطأ')}</span><span class="faint" style="font-size:11px">${fmt(e.occurred_at)}</span></div>`).join('') : '<div class="empty" style="padding:14px">ولا خطأ مسجل. اللعبة شغالة نضيف.</div>';
+
+  // levels analysis
+  const lv = new Map();
+  for (const e of events) {
+    const l = e.payload && e.payload.level; if (l == null) continue;
+    const m = lv.get(l) || { starts:0, wins:0, losses:0 };
+    if (e.event_type === 'level_start') m.starts++;
+    if (e.event_type === 'game_win') m.wins++;
+    if (e.event_type === 'game_loss') m.losses++;
+    lv.set(l, m);
+  }
+  const lrows = [...lv.entries()].sort((a,b) => a[0]-b[0]);
+  $('levelsTable').innerHTML = lrows.length ? `
+    <div class="trow" style="grid-template-columns:1fr 1fr 1fr 1fr 1fr;color:var(--faint);font-size:11px"><span>المرحلة</span><span>محاولات</span><span>فوز</span><span>خسارة</span><span>معدل الفوز</span></div>` +
+    lrows.map(([l,m]) => `<div class="trow num" style="grid-template-columns:1fr 1fr 1fr 1fr 1fr"><span>مرحلة ${l}</span><span>${m.starts}</span><span style="color:var(--green-bright)">${m.wins}</span><span style="color:var(--red)">${m.losses}</span><span>${(m.wins+m.losses) ? Math.round(m.wins/(m.wins+m.losses)*100) + '%' : '—'}</span></div>`).join('')
+    : '<div class="empty">مفيش بيانات مراحل في الفترة دي.</div>';
+}
+
+function renderPlayers(){
+  const q = $('playerSearch').value.trim().toLowerCase();
+  let rows = [...playerMap().values()].sort((a,b) => String(b.last_seen_at).localeCompare(String(a.last_seen_at)));
+  if (q) rows = rows.filter(p => [p.player_id, p.last_ip, p.last_device, p.last_browser, ...p.ips].join(' ').toLowerCase().includes(q));
+  $('playersEmpty').hidden = rows.length > 0;
+  $('playersList').innerHTML = rows.map(p => `
+    <button class="row-card" data-player="${esc(p.player_id)}">
+      <span class="avatar">${esc(short(p.player_id).slice(0,2))}</span>
+      <span class="row-main">
+        <span class="row-title"><span class="num" dir="ltr">${esc(short(p.player_id))}</span>
+          ${p.archived ? '<span class="chip gray">مؤرشف</span>' : '<span class="chip">نشط</span>'}
+        </span>
+        <span class="row-sub">${esc(p.last_device || 'جهاز غير معروف')} · ${esc(p.last_browser || '')}</span>
+        <span class="row-sub num" dir="ltr">${esc(p.last_ip || 'IP غير مسجل')}</span>
+      </span>
+      <span style="text-align:left;flex-shrink:0">
+        <span class="muted" style="font-size:11px;display:block">${ago(p.last_seen_at)}</span>
+        <span class="faint num" style="font-size:11px">${p.sessionCount} جلسة · ${p.eventCount} حدث</span>
+      </span>
+    </button>`).join('');
+  $('playersList').querySelectorAll('[data-player]').forEach(b => b.addEventListener('click', () => openPlayer(b.dataset.player)));
+}
+
+function renderSessions(){
+  const q = $('sessionSearch').value.trim().toLowerCase();
+  const df = $('deviceFilter').value, bf = $('browserFilter').value;
+  const devs = dist(data.sessions, s => s.device).map(d => d[0]);
+  const brs = dist(data.sessions, s => s.browser).map(d => d[0]);
+  if (!$('deviceFilter').dataset.filled) {
+    $('deviceFilter').innerHTML = '<option value="">كل الأجهزة</option>' + devs.map(d => `<option>${esc(d)}</option>`).join('');
+    $('browserFilter').innerHTML = '<option value="">كل المتصفحات</option>' + brs.map(d => `<option>${esc(d)}</option>`).join('');
+    $('deviceFilter').dataset.filled = '1';
+  }
+  let rows = data.sessions.filter(s => (!df || s.device === df) && (!bf || s.browser === bf));
+  if (q) rows = rows.filter(s => [s.session_id, s.player_id, s.device, s.browser, s.ip_address].join(' ').toLowerCase().includes(q));
+  rows = rows.slice(0, 200);
+  $('sessionsEmpty').hidden = rows.length > 0;
+  $('sessionsFoot').hidden = !data.meta.sessionsTruncated;
+  if (data.meta.sessionsTruncated) $('sessionsFoot').textContent = 'المعروض آخر ' + data.meta.sessionsLoaded + ' جلسة من إجمالي ' + data.meta.sessionsTotal + '.';
+  $('sessionsTable').innerHTML = rows.map(s => `
+    <div class="trow" style="grid-template-columns:1fr auto;cursor:pointer" data-session="${esc(s.session_id)}">
+      <div style="min-width:0">
+        <div style="font-weight:800"><span class="num" dir="ltr">${esc(short(s.session_id))}</span> <span class="faint">·</span> <span class="muted num" dir="ltr">${esc(short(s.player_id))}</span></div>
+        <div class="muted" style="font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(s.device || '؟')} · ${esc(s.browser || '؟')}</div>
+        <div class="faint num" dir="ltr" style="font-size:11px">${esc(s.ip_address || 'IP غير مسجل')}</div>
+      </div>
+      <div style="text-align:left">
+        <div class="muted" style="font-size:11px">${ago(s.last_seen_at)}</div>
+        <div class="faint" style="font-size:10px">${fmt(s.first_seen_at)}</div>
+      </div>
+    </div>`).join('');
+  $('sessionsTable').querySelectorAll('[data-session]').forEach(b => b.addEventListener('click', () => openSession(b.dataset.session)));
+}
+
+function renderEvents(){
+  const q = $('eventSearch').value.trim().toLowerCase();
+  const tf = $('eventTypeFilter').value;
+  if (!$('eventTypeFilter').dataset.filled) {
+    const types = [...new Set(data.events.map(e => e.event_type))];
+    $('eventTypeFilter').innerHTML = '<option value="">كل الأنواع</option>' + types.map(t => `<option value="${esc(t)}">${esc(EV_AR[t] || t)}</option>`).join('');
+    $('eventTypeFilter').dataset.filled = '1';
+  }
+  let rows = data.events.filter(e => !tf || e.event_type === tf);
+  if (q) rows = rows.filter(e => [e.event_type, e.session_id, e.player_id, JSON.stringify(e.payload)].join(' ').toLowerCase().includes(q));
+  rows = rows.slice(0, 300);
+  $('eventsEmpty').hidden = rows.length > 0;
+  $('eventsFoot').hidden = !data.meta.eventsTruncated;
+  if (data.meta.eventsTruncated) $('eventsFoot').textContent = 'المعروض آخر ' + data.meta.eventsLoaded + ' حدث من إجمالي ' + data.meta.eventsTotal + '.';
+  $('eventList').innerHTML = rows.map(e => `
+    <div class="trow" style="grid-template-columns:1fr auto">
+      <div style="min-width:0">
+        <div style="font-weight:800">${esc(evLabel(e))}</div>
+        <div class="faint num" dir="ltr" style="font-size:11px">${esc(short(e.player_id))} · ${esc(short(e.session_id))}</div>
+      </div>
+      <div class="muted" style="font-size:11px;text-align:left">${fmt(e.occurred_at)}</div>
+    </div>`).join('');
+}
+
+function renderAudit(){
+  const rows = data.audit;
+  $('auditEmpty').hidden = rows.length > 0;
+  $('auditList').innerHTML = rows.map(a => `
+    <div class="trow" style="grid-template-columns:1fr auto">
+      <div style="min-width:0">
+        <div style="font-weight:800">${esc(AUDIT_AR[a.action] || a.action)}${a.detail && a.detail.playerId ? ' <span class="muted num" dir="ltr">(' + esc(a.detail.playerId) + ')</span>' : ''}</div>
+        <div class="faint num" dir="ltr" style="font-size:11px">${esc(a.ip_address || '')}</div>
+      </div>
+      <div class="muted" style="font-size:11px;text-align:left">${fmt(a.occurred_at)}</div>
+    </div>`).join('');
+}
+
+/* ---------- modals ---------- */
+function openModal(html){ $('detailModal').innerHTML = html; $('detailOverlay').hidden = false; }
+function closeModal(){ $('detailOverlay').hidden = true; }
+$('detailOverlay').addEventListener('click', e => { if (e.target === $('detailOverlay')) closeModal(); });
+
+function openPlayer(pid){
+  const m = playerMap().get(pid);
+  if (!m) return;
+  api('audit', { name:'view_profile', detail:{ playerId: short(pid) } }).catch(() => {});
+  const sessions = data.sessions.filter(s => s.player_id === pid).sort((a,b) => String(b.last_seen_at).localeCompare(String(a.last_seen_at)));
+  const events = data.events.filter(e => e.player_id === pid).sort((a,b) => String(b.occurred_at).localeCompare(String(a.occurred_at))).slice(0, 60);
+  const ips = [...m.ips];
+  openModal(`
+    <h3>لاعب <span class="num" dir="ltr">${esc(short(pid))}</span> ${m.archived ? '<span class="chip gray">مؤرشف</span>' : '<span class="chip">نشط</span>'}</h3>
+    <div class="sub">أول ظهور ${fmt(m.first_seen_at)} · آخر ظهور ${ago(m.last_seen_at)}</div>
+    <div class="kv">
+      <span class="k">المعرّف الكامل</span><span class="v num" dir="ltr">${esc(pid)}</span>
+      <span class="k">آخر IP</span><span class="v num" dir="ltr">${esc(m.last_ip || 'غير مسجل')}</span>
+      <span class="k">آخر جهاز</span><span class="v">${esc(m.last_device || 'غير معروف')}</span>
+      <span class="k">آخر متصفح</span><span class="v">${esc(m.last_browser || 'غير معروف')}</span>
+      <span class="k">الجلسات</span><span class="v num">${m.sessionCount}</span>
+      <span class="k">الأحداث</span><span class="v num">${m.eventCount}</span>
+    </div>
+    <div class="section-t">عناوين الـIP اللي ظهر بيها</div>
+    ${ips.length ? ips.map(ip => `<div class="trow" style="grid-template-columns:1fr auto"><span class="num" dir="ltr">${esc(ip)}</span><span class="faint" style="font-size:11px">${fmt((sessions.find(s => s.ip_address === ip) || {}).last_seen_at)}</span></div>`).join('') : '<div class="empty" style="padding:10px">مفيش IP مسجل لسه.</div>'}
+    <div class="section-t">الأجهزة اللي لعب بيها</div>
+    ${[...m.devices].map(d => `<div class="trow" style="grid-template-columns:1fr"><span>${esc(d)}</span></div>`).join('') || '<div class="empty" style="padding:10px">غير معروف.</div>'}
+    ${hardwareHtml(playerHardware(pid))}
+    <div class="section-t">سجل النشاط</div>
+    <div class="timeline">${events.map(e => `<div class="tl-item"><div class="x">${esc(evLabel(e))}</div><div class="t num">${fmt(e.occurred_at)}</div></div>`).join('') || '<div class="empty" style="padding:10px">مفيش أحداث.</div>'}</div>
+    <div class="section-t">الجلسات</div>
+    ${sessions.slice(0,20).map(s => `<div class="trow" style="grid-template-columns:1fr auto"><span class="num" dir="ltr">${esc(short(s.session_id))}</span><span class="muted" style="font-size:11px">${fmt(s.first_seen_at)}</span></div>`).join('')}
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="document.getElementById('detailOverlay').hidden=true">قفل</button>
+      ${m.archived ? '<span></span>' : `<button class="btn btn-danger" id="archiveBtn">أرشفة اللاعب</button>`}
+    </div>`);
+  const ab = $('archiveBtn');
+  if (ab) ab.addEventListener('click', () => {
+    askConfirm('أرشفة اللاعب؟', 'اللاعب هيتحط في الأرشيف وهيتخبى من القوائم النشطة. بياناته وسجلاته بتفضل محفوظة للأبد ومبتتحذفش.', 'أرشفة', async () => {
+      await api('archive', { playerId: pid });
+      toast('اتأرشف. بياناته محفوظة.');
+      closeModal();
+      await load();
+    });
+  });
+}
+
+function openSession(sid){
+  const s = data.sessions.find(x => x.session_id === sid);
+  if (!s) return;
+  const events = data.events.filter(e => e.session_id === sid).sort((a,b) => String(a.occurred_at).localeCompare(String(b.occurred_at)));
+  const wins = events.filter(e => e.event_type === 'game_win').length;
+  const losses = events.filter(e => e.event_type === 'game_loss').length;
+  const end = events.find(e => e.event_type === 'session_end');
+  openModal(`
+    <h3>جلسة <span class="num" dir="ltr">${esc(short(sid))}</span></h3>
+    <div class="sub">اللاعب <span class="num" dir="ltr">${esc(short(s.player_id))}</span> · ${fmt(s.first_seen_at)}</div>
+    <div class="kv">
+      <span class="k">IP</span><span class="v num" dir="ltr">${esc(s.ip_address || 'غير مسجل')}</span>
+      <span class="k">الجهاز</span><span class="v">${esc(s.device || 'غير معروف')}</span>
+      <span class="k">المتصفح</span><span class="v">${esc(s.browser || 'غير معروف')}</span>
+      <span class="k">الشاشة</span><span class="v num" dir="ltr">${esc(s.screen || '؟')} · DPR ${esc(String(s.dpr ?? '؟'))}</span>
+      <span class="k">اللغة / المنطقة</span><span class="v">${esc(s.language || '؟')} · ${esc(s.timezone || '؟')}</span>
+      <span class="k">المكان</span><span class="v">${esc([s.city, s.region, s.country].filter(Boolean).join('، ') || 'غير معروف')}</span>
+      <span class="k">المصدر</span><span class="v">${esc(s.referrer_host || 'direct')}${s.utm_source ? ' · ' + esc(s.utm_source) : ''}</span>
+      <span class="k">User-Agent</span><span class="v num" dir="ltr" style="font-size:10px">${esc(s.user_agent || 'غير مسجل')}</span>
+      <span class="k">النتيجة</span><span class="v">${wins} فوز · ${losses} خسارة</span>
+      <span class="k">المدة</span><span class="v">${end && end.payload && end.payload.durationMs ? Math.round(end.payload.durationMs/60000) + ' دقيقة' : 'لسه مفتوحة أو اتقفلت فجأة'}</span>
+    </div>
+    ${hardwareHtml(sessionHardware(sid))}
+    <div class="section-t">أحداث الجلسة</div>
+    <div class="timeline">${events.map(e => `<div class="tl-item"><div class="x">${esc(evLabel(e))}</div><div class="t num">${fmt(e.occurred_at)}</div></div>`).join('') || '<div class="empty" style="padding:10px">مفيش أحداث.</div>'}</div>
+    <div class="modal-actions"><button class="btn btn-ghost" onclick="document.getElementById('detailOverlay').hidden=true">قفل</button><span></span></div>`);
+}
+
+function playerHardware(pid){
+  const evs = data.events.filter(e => e.player_id === pid);
+  const merged = {};
+  for (const e of evs) if (e.event_type === 'session_start' || e.event_type === 'device_details') Object.assign(merged, e.payload || {});
+  return merged;
+}
+
+// Hardware/connection extras captured in session_start and device_details payloads.
+function sessionHardware(sid){
+  const evs = data.events.filter(e => e.session_id === sid);
+  const merged = {};
+  for (const e of evs) if (e.event_type === 'session_start' || e.event_type === 'device_details') Object.assign(merged, e.payload || {});
+  return merged;
+}
+function hardwareHtml(h){
+  const rows = [
+    ['المعالج', h.cpuCores ? h.cpuCores + ' أنوية' : ''],
+    ['الذاكرة', h.memoryGB ? '≈ ' + h.memoryGB + ' جيجا' : ''],
+    ['كرت الشاشة', h.gpu || ''],
+    ['الاتصال', h.connectionType ? h.connectionType + (h.downlinkMbps ? ' · ' + h.downlinkMbps + ' ميجا' : '') + (h.rttMs != null ? ' · ' + h.rttMs + 'ms' : '') + (h.saveData ? ' · توفير بيانات' : '') : ''],
+    ['البطارية', h.batteryLevel != null ? h.batteryLevel + '%' + (h.batteryCharging ? ' (بتشحن)' : '') : ''],
+    ['اللمس', h.touchPoints ? h.touchPoints + ' نقاط لمس' : ''],
+    ['المنصة', h.platform || ''],
+    ['عمق الألوان', h.colorDepth ? h.colorDepth + '-bit' : ''],
+    ['حجم النافذة', h.viewport || ''],
+  ].filter(([,v]) => v);
+  if (!rows.length) return '';
+  return '<div class="section-t">عتاد الجهاز والاتصال</div><div class="kv">' + rows.map(([k,v]) => `<span class="k">${k}</span><span class="v num" dir="ltr">${esc(v)}</span>`).join('') + '</div>';
+}
+
+/* ---------- confirm ---------- */
+function askConfirm(title, body, label, run){
+  $('confirmTitle').textContent = title;
+  $('confirmBody').textContent = body;
+  $('confirmYes').textContent = label;
+  confirmRun = run;
+  $('confirmOverlay').hidden = false;
+}
+$('confirmCancel').addEventListener('click', () => { $('confirmOverlay').hidden = true; confirmRun = null; });
+$('confirmYes').addEventListener('click', async () => {
+  const run = confirmRun; confirmRun = null; $('confirmOverlay').hidden = true;
+  if (run) { try { await run(); } catch (e) { toast(e.message || 'الإجراء فشل'); } }
+});
+
+/* ---------- export ---------- */
+function download(name, text, type){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+$('exportJsonBtn').addEventListener('click', () => {
+  download('joudy-events.json', JSON.stringify({ exportedAt:new Date().toISOString(), events:data.events, sessions:data.sessions }, null, 2), 'application/json');
+  api('audit', { name:'export_json', detail:{ rows:data.events.length } }).catch(() => {});
+  toast('اتصدّر JSON');
+});
+$('exportCsvBtn').addEventListener('click', () => {
+  const head = ['occurred_at','player_id','session_id','event_type','payload'];
+  const rows = data.events.map(e => [e.occurred_at, e.player_id, e.session_id, e.event_type, JSON.stringify(e.payload)].map(v => '"' + String(v ?? '').replace(/"/g,'""') + '"').join(','));
+  const sh = ['first_seen_at','last_seen_at','player_id','session_id','ip_address','device','browser','user_agent','referrer_host','utm_source','screen','language','timezone','load_ms'];
+  const srows = data.sessions.map(s => [s.first_seen_at, s.last_seen_at, s.player_id, s.session_id, s.ip_address, s.device, s.browser, s.user_agent, s.referrer_host, s.utm_source, s.screen, s.language, s.timezone, s.load_ms].map(v => '"' + String(v ?? '').replace(/"/g,'""') + '"').join(','));
+  download('joudy-export.csv', '﻿' + head.join(',') + '\n' + rows.join('\n') + '\n\n' + sh.join(',') + '\n' + srows.join('\n'), 'text/csv');
+  api('audit', { name:'export_csv', detail:{ rows:rows.length } }).catch(() => {});
+  toast('اتصدّر CSV');
+});
+
+/* ---------- nav & auth ---------- */
+$('tabs').querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
+  view = b.dataset.view;
+  $('tabs').querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === b));
+  for (const v of ['overview','players','sessions','events','audit']) $('view-' + v).hidden = v !== view;
+}));
+['playerSearch','sessionSearch','eventSearch'].forEach(id => $(id).addEventListener('input', renderAll));
+['deviceFilter','browserFilter','eventTypeFilter','periodSelect'].forEach(id => $(id).addEventListener('change', renderAll));
+$('exportPlayersBtn').addEventListener('click', () => {
+  const rows = [...playerMap().values()].map(p => [p.player_id, p.first_seen_at, p.last_seen_at, p.last_ip, p.last_device, p.last_browser, p.sessionCount, p.eventCount, p.archived ? 'archived' : 'active'].map(v => '"' + String(v ?? '').replace(/"/g,'""') + '"').join(','));
+  download('joudy-players.csv', '﻿' + ['player_id','first_seen','last_seen','last_ip','last_device','last_browser','sessions','events','status'].join(',') + '\n' + rows.join('\n'), 'text/csv');
+  api('audit', { name:'export_csv', detail:{ rows:rows.length, what:'players' } }).catch(() => {});
+  toast('اتصدّر CSV اللاعبين');
+});
+$('refreshButton').addEventListener('click', load);
+function logout(){ sessionStorage.removeItem('joudy_admin_pw'); password = ''; $('dashboard').hidden = true; $('loginScreen').hidden = false; }
+$('logoutButton').addEventListener('click', logout);
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  password = $('passwordInput').value;
+  $('loginError').textContent = '';
+  $('loginButton').disabled = true;
+  try {
+    const r = await api('read');
+    data = r;
+    sessionStorage.setItem('joudy_admin_pw', password);
+    $('loginScreen').hidden = true;
+    $('dashboard').hidden = false;
+    $('fetchedAt').textContent = 'آخر تحديث ' + fmt(data.meta.fetchedAt);
+    renderAll();
+  } catch (err) {
+    $('loginError').textContent = err.message || 'حصل خطأ';
+  } finally {
+    $('loginButton').disabled = false;
+  }
+});
+// Auto-login when a password is already stored this session (or demo mode).
+if (password) { $('loginScreen').hidden = true; $('dashboard').hidden = false; load(); }
+})();
+</script>
 </body>
 </html>
