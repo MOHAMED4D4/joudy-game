@@ -2189,6 +2189,41 @@ export default function GameArena({
             </button>
           </div>
         </div>
+        {/* Hearts and power-ups sit just under the card, so they stay clear of the HUD rows at any text size. */}
+        <div className="absolute right-2.5 top-full z-40 mt-2 flex flex-col items-start gap-1.5 sm:right-4">
+            <div className="pointer-events-none flex flex-col items-end gap-1 rounded-2xl border border-white/20 bg-slate-950/65 px-2 py-1.5 shadow-lg backdrop-blur-sm" aria-label={`القلوب الأساسية: ${hearts} من 3، القلوب الإضافية: ${bonusHearts} من 5`}>
+              <div className="flex items-center gap-0.5" aria-label="القلوب الأساسية">
+                {[1, 2, 3].map((idx) => (
+                  <Heart key={`base-${idx}`} className={`h-6 w-6 sm:h-7 sm:w-7 drop-shadow-[0_3px_5px_rgba(0,0,0,.65)] ${idx <= hearts ? 'fill-[#ff315d] text-[#ffe4eb] [filter:drop-shadow(0_0_5px_rgba(244,63,94,.65))]' : 'fill-slate-600/80 text-slate-300/70'}`} />
+                ))}
+              </div>
+              {bonusHearts > 0 && (
+                <div className="flex items-center gap-0.5 border-t border-white/10 pt-1" aria-label="القلوب الإضافية">
+                  <AnimatePresence initial={false}>
+                    {Array.from({ length: bonusHearts }, (_, idx) => (
+                      <motion.div key={`bonus-${idx}`} initial={{ scale: .5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0, opacity: 0, rotate: 35, y: -8 }} transition={{ duration: .22 }}>
+                        <Heart className="h-5 w-5 fill-sky-400 text-cyan-50 drop-shadow-[0_0_7px_rgba(56,189,248,.85)] sm:h-6 sm:w-6" />
+                      </motion.div>
+                    ))}
+                  </AnimatePresence>
+                  {worldSave.extraHearts > bonusHearts && <span className="mr-1 rounded-full border border-sky-200/25 bg-sky-400/15 px-1.5 py-0.5 text-[9px] font-black text-cyan-100" title="قلوب إضافية محفوظة للمحاولات القادمة">+{worldSave.extraHearts - bonusHearts}</span>}
+                </div>
+              )}
+            </div>
+            <div className="flex items-center gap-1.5">
+              {levelConfig.level >= 5 && (
+                <button type="button" onClick={activateShield} disabled={shieldSecondsLeft > 0 || worldSave.shieldCharges <= 0 || isPaused || isGameOver} className={`inline-flex min-h-9 items-center gap-1 rounded-full border px-2.5 py-2 text-[9px] font-black shadow-lg backdrop-blur-sm transition sm:text-[10px] ${shieldSecondsLeft > 0 ? 'border-emerald-200/50 bg-emerald-950/90 text-emerald-100' : 'border-emerald-200/30 bg-slate-950/75 text-emerald-100 disabled:opacity-50'}`} aria-label={shieldSecondsLeft > 0 ? `الدرع نشط ${shieldSecondsLeft} ثانية` : `تفعيل الدرع، ${worldSave.shieldCharges} شحنة متبقية`} title="تفعيل الدرع الدائري">
+                  <Shield className="h-4 w-4" />{shieldSecondsLeft > 0 ? `${Math.floor(shieldSecondsLeft / 60)}:${String(shieldSecondsLeft % 60).padStart(2,'0')}` : `×${worldSave.shieldCharges}`}
+                </button>
+              )}
+              <button type="button" onClick={activateSlowMonsters} disabled={slowMonsterSecondsLeft > 0 || worldSave.slowMonsterCharges <= 0 || isPaused || isGameOver} className={`inline-flex min-h-9 items-center gap-1 rounded-full border px-2.5 py-2 text-[9px] font-black shadow-lg backdrop-blur-sm transition sm:text-[10px] ${slowMonsterSecondsLeft > 0 ? 'border-lime-200/50 bg-lime-950/90 text-lime-100' : 'border-lime-200/30 bg-slate-950/75 text-lime-100 disabled:opacity-50'}`} aria-label={slowMonsterSecondsLeft > 0 ? `إبطاء الوحوش نشط ${slowMonsterSecondsLeft} ثانية` : `إبطاء الوحوش، ${worldSave.slowMonsterCharges} شحنة`} title="إبطاء الوحوش لمدة دقيقة">
+                <Wind className="h-4 w-4" />{slowMonsterSecondsLeft > 0 ? `${slowMonsterSecondsLeft}ث` : `×${worldSave.slowMonsterCharges}`}
+              </button>
+              <button type="button" onClick={activateMagnet} disabled={magnetSecondsLeft > 0 || worldSave.magnetCharges <= 0 || isPaused || isGameOver} className={`inline-flex min-h-9 items-center gap-1 rounded-full border px-2.5 py-2 text-[9px] font-black shadow-lg backdrop-blur-sm transition sm:text-[10px] ${magnetSecondsLeft > 0 ? 'border-sky-200/50 bg-sky-950/90 text-sky-100' : 'border-sky-200/30 bg-slate-950/75 text-sky-100 disabled:opacity-50'}`} aria-label={magnetSecondsLeft > 0 ? `المغناطيس نشط ${magnetSecondsLeft} ثانية` : `تفعيل المغناطيس، ${worldSave.magnetCharges} شحنة متبقية`} title="تفعيل المغناطيس">
+                <Magnet className="h-4 w-4" />{magnetSecondsLeft > 0 ? `${magnetSecondsLeft}ث` : `×${worldSave.magnetCharges}`}
+              </button>
+            </div>
+        </div>
       </header>}
 
       {/* Full-width 2D flight arena — touch and drag to move in every direction */}
@@ -2211,40 +2246,7 @@ export default function GameArena({
             >
               المستوى {levelConfig.level}
             </div>
-            <div className="absolute right-4 top-[9.1rem] z-40 flex flex-col items-start gap-1.5 sm:right-6 sm:top-[8.1rem]">
-              <div className="pointer-events-none flex flex-col items-end gap-1 rounded-2xl border border-white/20 bg-slate-950/65 px-2 py-1.5 shadow-lg backdrop-blur-sm" aria-label={`القلوب الأساسية: ${hearts} من 3، القلوب الإضافية: ${bonusHearts} من 5`}>
-                <div className="flex items-center gap-0.5" aria-label="القلوب الأساسية">
-                  {[1, 2, 3].map((idx) => (
-                    <Heart key={`base-${idx}`} className={`h-6 w-6 sm:h-7 sm:w-7 drop-shadow-[0_3px_5px_rgba(0,0,0,.65)] ${idx <= hearts ? 'fill-[#ff315d] text-[#ffe4eb] [filter:drop-shadow(0_0_5px_rgba(244,63,94,.65))]' : 'fill-slate-600/80 text-slate-300/70'}`} />
-                  ))}
-                </div>
-                {bonusHearts > 0 && (
-                  <div className="flex items-center gap-0.5 border-t border-white/10 pt-1" aria-label="القلوب الإضافية">
-                    <AnimatePresence initial={false}>
-                      {Array.from({ length: bonusHearts }, (_, idx) => (
-                        <motion.div key={`bonus-${idx}`} initial={{ scale: .5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0, opacity: 0, rotate: 35, y: -8 }} transition={{ duration: .22 }}>
-                          <Heart className="h-5 w-5 fill-sky-400 text-cyan-50 drop-shadow-[0_0_7px_rgba(56,189,248,.85)] sm:h-6 sm:w-6" />
-                        </motion.div>
-                      ))}
-                    </AnimatePresence>
-                    {worldSave.extraHearts > bonusHearts && <span className="mr-1 rounded-full border border-sky-200/25 bg-sky-400/15 px-1.5 py-0.5 text-[9px] font-black text-cyan-100" title="قلوب إضافية محفوظة للمحاولات القادمة">+{worldSave.extraHearts - bonusHearts}</span>}
-                  </div>
-                )}
-              </div>
-              <div className="flex items-center gap-1.5">
-                {levelConfig.level >= 5 && (
-                  <button type="button" onClick={activateShield} disabled={shieldSecondsLeft > 0 || worldSave.shieldCharges <= 0 || isPaused || isGameOver} className={`inline-flex min-h-9 items-center gap-1 rounded-full border px-2.5 py-2 text-[9px] font-black shadow-lg backdrop-blur-sm transition sm:text-[10px] ${shieldSecondsLeft > 0 ? 'border-emerald-200/50 bg-emerald-950/90 text-emerald-100' : 'border-emerald-200/30 bg-slate-950/75 text-emerald-100 disabled:opacity-50'}`} aria-label={shieldSecondsLeft > 0 ? `الدرع نشط ${shieldSecondsLeft} ثانية` : `تفعيل الدرع، ${worldSave.shieldCharges} شحنة متبقية`} title="تفعيل الدرع الدائري">
-                    <Shield className="h-4 w-4" />{shieldSecondsLeft > 0 ? `${Math.floor(shieldSecondsLeft / 60)}:${String(shieldSecondsLeft % 60).padStart(2,'0')}` : `×${worldSave.shieldCharges}`}
-                  </button>
-                )}
-                <button type="button" onClick={activateSlowMonsters} disabled={slowMonsterSecondsLeft > 0 || worldSave.slowMonsterCharges <= 0 || isPaused || isGameOver} className={`inline-flex min-h-9 items-center gap-1 rounded-full border px-2.5 py-2 text-[9px] font-black shadow-lg backdrop-blur-sm transition sm:text-[10px] ${slowMonsterSecondsLeft > 0 ? 'border-lime-200/50 bg-lime-950/90 text-lime-100' : 'border-lime-200/30 bg-slate-950/75 text-lime-100 disabled:opacity-50'}`} aria-label={slowMonsterSecondsLeft > 0 ? `إبطاء الوحوش نشط ${slowMonsterSecondsLeft} ثانية` : `إبطاء الوحوش، ${worldSave.slowMonsterCharges} شحنة`} title="إبطاء الوحوش لمدة دقيقة">
-                  <Wind className="h-4 w-4" />{slowMonsterSecondsLeft > 0 ? `${slowMonsterSecondsLeft}ث` : `×${worldSave.slowMonsterCharges}`}
-                </button>
-                <button type="button" onClick={activateMagnet} disabled={magnetSecondsLeft > 0 || worldSave.magnetCharges <= 0 || isPaused || isGameOver} className={`inline-flex min-h-9 items-center gap-1 rounded-full border px-2.5 py-2 text-[9px] font-black shadow-lg backdrop-blur-sm transition sm:text-[10px] ${magnetSecondsLeft > 0 ? 'border-sky-200/50 bg-sky-950/90 text-sky-100' : 'border-sky-200/30 bg-slate-950/75 text-sky-100 disabled:opacity-50'}`} aria-label={magnetSecondsLeft > 0 ? `المغناطيس نشط ${magnetSecondsLeft} ثانية` : `تفعيل المغناطيس، ${worldSave.magnetCharges} شحنة متبقية`} title="تفعيل المغناطيس">
-                  <Magnet className="h-4 w-4" />{magnetSecondsLeft > 0 ? `${magnetSecondsLeft}ث` : `×${worldSave.magnetCharges}`}
-                </button>
-              </div>
-            </div>
+
           </>
         )}
 
