@@ -22,7 +22,11 @@ type GameState = 'TITLE_MENU' | 'WORLD_MAP' | 'PLAYING' | 'VICTORY';
 const REAL_IMAGE_SRC = '/images/joudy-real.png';
 const ANIME_IMAGE_SRC = '/images/joudy-anime.jpg';
 
-export default function JoudyAdventureGame() {
+interface JoudyAdventureGameProps {
+  countdownEndMs?: number;
+}
+
+export default function JoudyAdventureGame({ countdownEndMs }: JoudyAdventureGameProps = {}) {
   const progress = useJoudyProgress();
 
   // Restore the original welcome page before the stages map.
@@ -338,6 +342,7 @@ export default function JoudyAdventureGame() {
               key="joudy-original-title"
               realImageSrc={realImageSrc}
               highestUnlockedLevel={progress.highestUnlockedLevel}
+              countdownEndMs={countdownEndMs}
               onStartAdventure={() => setGameState('WORLD_MAP')}
             />
           )}

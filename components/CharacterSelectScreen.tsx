@@ -1,15 +1,17 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, Download, Play, Star, Trophy, Sparkles, Lock, ShieldAlert, Swords, Smartphone, X } from 'lucide-react';
 import { soundEngine } from '@/lib/soundEffects';
 import { getCartoonSvgDataUri, type CartoonSpriteKind } from '@/lib/cartoonSvgSprites';
+import { resolveCountdownEndMs } from '@/lib/countdown';
 
 interface CharacterSelectScreenProps {
   realImageSrc: string;
   highestUnlockedLevel: number;
+  countdownEndMs?: number;
   onStartAdventure: () => void;
 }
 
@@ -23,16 +25,12 @@ const scoring = [
   { icon: '❤️', sprite: 'heart' as CartoonSpriteKind, name: 'استعادة القلوب', points: 'قلب إضافي عند جمعه', detail: 'يظهر القلب أثناء اللعب عندما ينقص رصيد جودي من القلوب. التقطه لاستعادة قلب أحمر مفقود، حتى الحد الأقصى وهو 3 قلوب.' },
 ];
 
-// Fixed release deadline: one week after this update was prepared.
-// Keeping this timestamp in the build prevents the countdown from restarting per visitor.
-const UPDATE_COUNTDOWN_DEADLINE = new Date('2026-12-01T02:08:00.000Z').getTime();
-
 function formatCountdownPart(value: number) {
   return value.toLocaleString('ar-EG', { minimumIntegerDigits: 2, useGrouping: false });
 }
 
 
-export default function CharacterSelectScreen({ realImageSrc, highestUnlockedLevel, onStartAdventure }: CharacterSelectScreenProps) {
+export default function CharacterSelectScreen({ realImageSrc, highestUnlockedLevel, countdownEndMs, onStartAdventure }: CharacterSelectScreenProps) {
   const reduceMotion = useReducedMotion();
   const [guidePage, setGuidePage] = useState<'home' | 'scoring' | 'enemies'>('home');
   const [lockedNotice, setLockedNotice] = useState('');
@@ -41,12 +39,17 @@ export default function CharacterSelectScreen({ realImageSrc, highestUnlockedLev
   const [isInstalledApp, setIsInstalledApp] = useState(false);
   const [hasInstalledApp, setHasInstalledApp] = useState(false);
   const [countdownRemaining, setCountdownRemaining] = useState<number | null>(null);
+  // The deadline is stamped by the build (app/page.tsx) and passed down, so it stays the same for every visitor.
+  const countdownDeadline = useMemo(() => countdownEndMs ?? resolveCountdownEndMs(), [countdownEndMs]);
   useEffect(() => {
-    const updateCountdown = () => setCountdownRemaining(Math.max(0, UPDATE_COUNTDOWN_DEADLINE - Date.now()));
+    const updateCountdown = () => setCountdownRemaining(Math.max(0, countdownDeadline - Date.now()));
     updateCountdown();
-    const intervalId = window.setInterval(updateCountdown, 1000);
+    const intervalId = window.setInterval(() => {
+      updateCountdown();
+      if (countdownDeadline - Date.now() <= 0) window.clearInterval(intervalId);
+    }, 1000);
     return () => window.clearInterval(intervalId);
-  }, []);
+  }, [countdownDeadline]);
   const countdownParts = countdownRemaining === null ? null : {
     days: Math.floor(countdownRemaining / 86_400_000),
     hours: Math.floor((countdownRemaining % 86_400_000) / 3_600_000),
@@ -155,10 +158,12 @@ export default function CharacterSelectScreen({ realImageSrc, highestUnlockedLev
         @keyframes guide-sprite-glow { 0%,100% { opacity:.28; transform:scale(.82); } 50% { opacity:.75; transform:scale(1.12); } }
         .guide-sprite-float { animation: guide-sprite-float 3.1s ease-in-out infinite; }
         .guide-sprite-glow { animation: guide-sprite-glow 2.6s ease-in-out infinite; }
+        @keyframes countdown-second-pulse { 0%, 100% { box-shadow: inset 0 0 0 1px rgba(103,232,249,.22), 0 0 0 rgba(34,211,238,0); } 50% { box-shadow: inset 0 0 0 1px rgba(103,232,249,.45), 0 0 16px rgba(34,211,238,.30); } }
+        .countdown-second-pulse { animation: countdown-second-pulse 1s ease-in-out infinite; }
         @keyframes joudy-title-shine { 0%,100% { text-shadow: 0 0 12px rgba(103,232,249,.25), 0 0 28px rgba(103,232,249,.12); transform: translateY(0); } 50% { text-shadow: 0 0 22px rgba(103,232,249,.75), 0 0 48px rgba(167,139,250,.35); transform: translateY(-2px); } }
         .joudy-title { animation: joudy-title-shine 2.2s ease-in-out infinite; }
         @media (prefers-reduced-motion: reduce) {
-          .joudy-portrait-glow, .joudy-portrait-sweep, .joudy-portrait-twinkle, .joudy-portrait-ring, .home-orbit, .info-glint, .guide-sprite-float, .guide-sprite-glow, .joudy-title { animation: none !important; }
+          .joudy-portrait-glow, .joudy-portrait-sweep, .joudy-portrait-twinkle, .joudy-portrait-ring, .home-orbit, .info-glint, .guide-sprite-float, .guide-sprite-glow, .joudy-title, .countdown-second-pulse { animation: none !important; }
         }
       `}</style>
 
@@ -191,7 +196,7 @@ export default function CharacterSelectScreen({ realImageSrc, highestUnlockedLev
               aria-live="off"
               aria-label="الوقت المتبقي حتى التحديث الجديد"
             >
-              <p className="mb-3 text-xs font-black text-cyan-100 sm:text-sm">سيتم إضافة تحديثات جديدة بعد أسبوع</p>
+              <p className="mb-3 text-center text-[11px] font-black leading-5 text-cyan-100 sm:text-sm">فيه تحديث جديد جاي بعد</p>
               <div className="grid grid-cols-4 gap-2" dir="rtl">
                 {[
                   { label: 'يوم', value: countdownParts.days },
@@ -199,7 +204,7 @@ export default function CharacterSelectScreen({ realImageSrc, highestUnlockedLev
                   { label: 'دقيقة', value: countdownParts.minutes },
                   { label: 'ثانية', value: countdownParts.seconds },
                 ].map((part) => (
-                  <div key={part.label} className="rounded-xl border border-white/10 bg-white/[.06] px-1 py-2 sm:py-2.5">
+                  <div key={part.label} className={`rounded-xl border border-white/10 bg-white/[.06] px-1 py-2 sm:py-2.5 ${part.label === 'ثانية' ? 'countdown-second-pulse' : ''}`}>
                     <div className="relative h-8 overflow-hidden text-xl font-black tabular-nums text-white sm:h-9 sm:text-2xl">
                       <motion.span
                         key={part.value}
