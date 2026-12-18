@@ -2117,6 +2117,11 @@ export default function GameArena({
             <div className="mb-2 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:gap-4">
               <div className="min-w-0">
                 <div className="mb-0.5 flex min-w-0 items-center gap-2">
+                  {realImageSrc && (
+                    <span className="relative -my-1 h-6 w-6 shrink-0 overflow-hidden rounded-lg border border-amber-200/50 bg-slate-900 shadow-md sm:hidden">
+                      <Image src={realImageSrc} alt="جودي" fill sizes="24px" referrerPolicy="no-referrer" className="object-cover object-center" />
+                    </span>
+                  )}
                   <span className="truncate text-[10px] font-bold text-slate-400 sm:text-xs">{levelConfig.worldName}</span>
                   <span className={`shrink-0 rounded-md border px-1.5 py-0.5 text-[9px] font-black sm:text-[10px] ${levelConfig.level === 15 ? 'border-amber-200/50 bg-rose-500/20 text-amber-100' : levelConfig.level === 30 ? 'border-fuchsia-200/50 bg-violet-500/20 text-fuchsia-100' : 'border-cyan-300/20 bg-cyan-300/10 text-cyan-200'}`}>{levelConfig.level === 15 ? 'المعركة الكبرى · 15' : levelConfig.level === 20 ? 'حارس الظلال · 20' : levelConfig.level === 25 ? 'حارس الغابة · 25' : levelConfig.level === 30 ? 'الزعيم الأخير · 30' : `مستوى ${levelConfig.level}`}</span>
                 </div>
@@ -2206,7 +2211,7 @@ export default function GameArena({
             >
               المستوى {levelConfig.level}
             </div>
-            <div className="absolute right-4 top-[9.1rem] z-40 flex flex-col items-end gap-1.5 sm:right-6 sm:top-[8.1rem]">
+            <div className="absolute right-4 top-[9.1rem] z-40 flex flex-col items-start gap-1.5 sm:right-6 sm:top-[8.1rem]">
               <div className="pointer-events-none flex flex-col items-end gap-1 rounded-2xl border border-white/20 bg-slate-950/65 px-2 py-1.5 shadow-lg backdrop-blur-sm" aria-label={`القلوب الأساسية: ${hearts} من 3، القلوب الإضافية: ${bonusHearts} من 5`}>
                 <div className="flex items-center gap-0.5" aria-label="القلوب الأساسية">
                   {[1, 2, 3].map((idx) => (
